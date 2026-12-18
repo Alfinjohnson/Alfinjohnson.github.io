@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExpJEPA: My Notes | Alfin Johnson</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+:root{--bg:#fbfaf7;--fg:#23262b;--mut:#646a73;--line:#dcd9d0;--card:#fff;--a:#1f5fbf;--b:#c2541b;--code:#f1efe8}
+@media(prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e6e6e3;--mut:#a0a6af;--line:#363a41;--card:#1f2227;--a:#7fb0ff;--b:#ff9d66;--code:#262a30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:48px 20px 96px}h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}h2{font-size:1.5rem;margin:64px 0 8px;line-height:1.3}h3{font-size:1.1rem;margin:30px 0 4px}
+p{margin:12px 0}.mut{color:var(--mut)}a{color:var(--a)}
+.math{font:1rem/1.8 system-ui,sans-serif;background:var(--code);padding:12px 18px;border-radius:8px;overflow-x:auto;margin:14px 0}
+pre{background:var(--code);padding:14px 18px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.55}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.try{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px;margin:22px 0}.try>b:first-child{display:block;margin-bottom:6px}
+svg{display:block;width:100%;height:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+label{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:.92rem;margin:8px 0}input{width:100%;accent-color:var(--a)}
+button{font:inherit;font-size:.9rem;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);cursor:pointer;margin:4px 4px 4px 0}button[aria-pressed=true]{border-color:var(--a);color:var(--a);font-weight:600}
+.out{font-size:.95rem;min-height:3.2em;margin-top:10px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:14px 0}td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer}text{fill:var(--mut);font-size:12px}
+.bx{fill:var(--code);stroke:var(--mut);stroke-width:1.5}svg .bt{fill:var(--fg);font-size:15px;text-anchor:middle}.ar{fill:none;stroke:var(--mut);stroke-width:2;marker-end:url(#ah)}.pipe g{transition:opacity .25s}.on .bx{stroke:var(--a);stroke-width:3}button:disabled{opacity:.4;cursor:default}
+#ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{flex:1 1 112px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}.chip small{display:block;color:var(--mut)}.chip span{font-size:.9rem;font-variant-numeric:tabular-nums}.cur{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+@media(prefers-reduced-motion:reduce){.pipe g{transition:none}}
+svg text{font-size:13px}.wide{margin:20px 0}.wide>svg{min-width:600px}
+.part{margin:96px 0 0;padding-top:22px;border-top:4px solid var(--a);font-size:1.9rem;font-weight:700;line-height:1.25}.part small,nav small{display:block;font-size:.85rem;font-weight:400;color:var(--mut)}.part+h2{margin-top:32px}nav a.card{text-decoration:none;color:var(--fg)}nav a.card:hover{border-color:var(--a)}
+.maskrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.maskrow>svg{flex:1 1 200px}.sw{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-2px;margin-right:6px}.path li{margin:10px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.three{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.three{grid-template-columns:1fr}}.card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px}.card p{margin:4px 0}.card small{color:var(--mut)}
+.zr{display:flex;align-items:center;gap:8px;font-size:1.9rem;margin:8px 0}.zr i{width:44px;height:34px;background:var(--a);border-radius:5px}
+.bars>div{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font-size:.95rem;margin:6px 0}.bars i{height:22px;background:var(--a);border-radius:0 4px 4px 0}.bars i.g{background:var(--mut);opacity:.6}.bars em{font-style:normal}
+html{scroll-behavior:smooth}h2,h3,.part{scroll-margin-top:24px}
+#toc{position:fixed;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;font-size:.88rem;line-height:1.4}#toc>b{display:block;margin:0 0 8px 10px}
+#toc a{display:block;padding:5px 10px;color:var(--mut);text-decoration:none;border-left:3px solid transparent}#toc a:hover{color:var(--fg)}#toc .l1{margin-top:14px;font-weight:700;color:var(--fg)}#toc .l3{padding-left:28px;font-size:.82rem}#toc a[aria-current]{color:var(--a);border-color:var(--a);font-weight:600}
+#tocb{position:fixed;right:16px;bottom:16px;z-index:6;margin:0;padding:10px 16px;background:var(--a);color:var(--bg);border-color:var(--a);font-weight:600}
+@media print{#toc,#tocb{display:none}body{padding-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ph{display:none;margin:20px 0}.ph svg{margin:auto}.ph .dn{text-align:center;color:var(--mut);font-size:1.5rem;line-height:1;margin:8px 0}.wds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.wds span,.wds b{padding:4px 9px;border-radius:6px;background:var(--code);border:1px solid var(--line);font-size:.9rem}.wds b{background:var(--a);color:var(--bg);border-radius:18px;padding:6px 14px}
+@media(max-width:640px){.lg{display:none}.ph{display:block}body{font-size:17px}main{padding:32px 16px 88px}h1{font-size:1.8rem}h2{margin-top:48px}.part{margin-top:64px;font-size:1.6rem}.cards{grid-template-columns:1fr}nav.cards{grid-template-columns:1fr 1fr}.card>svg{max-width:320px;margin:0 auto 8px}.try{padding:14px}button{min-height:44px}pre{font-size:.76rem;padding:12px 14px}.bars>div{grid-template-columns:104px 1fr 52px;gap:8px}#at text,#jobs text{font-size:17px!important}.path{padding-left:24px}}
+.more{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 16px;margin:16px 0}.more summary{color:var(--a);font-weight:600}
+h4{font-size:1.12rem;margin:34px 0 6px;padding-top:14px;border-top:1px solid var(--line)}.eq{background:var(--card);border-left:4px solid var(--a);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:1.06rem;font-weight:600;line-height:1.7}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5}.fr>span{padding:4px 8px}.fr>span:first-child{border-bottom:2px solid var(--fg)}.sym{margin:8px 0 14px;padding-left:22px;font-size:.95rem;color:var(--mut)}.sym b{color:var(--fg)}.sym li{margin:4px 0}.ex{background:var(--code);border-radius:8px;padding:12px 16px}sup{line-height:0}
+.short{font-size:1.1rem;border-left:4px solid var(--a);padding:2px 0 2px 16px;margin:12px 0 22px}.ask{font-size:.92rem;color:var(--mut);margin:22px 0 0}.part+.mut{margin-top:4px}details.more[id]{scroll-margin-top:24px}
+</style>
+<style>
+/* The look: same night sky as the home page */
+:root{color-scheme:light dark;--bg:#f7f7fb;--fg:#23252e;--hi:#0e1017;--mut:#5b6170;--line:#1b1f2e24;--card:#fff;--a:#1f5fbf;--b:#b84a12;--code:#1b1f2e0d;--try1:#fff;--try2:#ffffffa6;--pop:#fff;--sky:#dcd6f3;--patch:#fff;--net:#1b1f2e;--star:0;--glow:var(--gl,#6a43a8);--sans:system-ui,sans-serif;--read:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d13;--fg:#e9ebf0;--hi:#fff;--mut:#a3aab8;--line:#ffffff1f;--card:#ffffff0a;--a:#7fb0ff;--b:#ff9d66;--code:#ffffff0f;--try1:#ffffff12;--try2:#ffffff07;--pop:#1b1f2b;--sky:#1d2038;--patch:#0d0f17;--net:#fff;--star:1;--glow:var(--gd,#d3adff)}}
+html{background:var(--bg)}body{font:20px/1.7 var(--read);overflow-x:clip;padding:0;background:none}svg{font-family:var(--sans)}main{position:relative;z-index:0;max-width:720px;padding:0 24px 120px}
+h1,h2,h3,h4,.part,nav,table,button,label,.cards,.try,.out,.bars,.math,.eq,.sym,.ph,.mut,summary,#toc{font-family:var(--sans)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+h2{font-size:1.75rem;letter-spacing:-.02em;margin:88px 0 10px}h3{font-size:1.15rem;margin-top:40px}
+h3[id^="w-"],h3#decide{font-size:1.5rem;letter-spacing:-.02em;margin:110px 0 8px}h4{border:0;padding:0;margin:48px 0 6px}
+p.mut{font-size:.84rem;line-height:1.6}
+.hero{position:relative;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;min-height:min(620px,86vh);margin:0 -120px;padding:24px 0 8px}
+.hero::before{content:"";position:absolute;z-index:-2;top:-120px;bottom:-60px;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(60% 75% at 72% 48%,var(--sky) 0,var(--bg) 100%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+#stars{position:absolute;z-index:-1;top:-120px;left:50%;width:100vw;height:calc(100% + 120px);transform:translateX(-50%);pointer-events:none;opacity:var(--star)}
+.hero h1{font-size:clamp(4.2rem,13vw,7.4rem);line-height:.92;letter-spacing:-.055em;margin:0 0 26px}.hero h1 small{display:block;font-size:1.3rem;line-height:1.3;letter-spacing:0;font-weight:600;color:var(--glow);margin-top:18px}
+.hero .lead{font-size:1.45rem;line-height:1.45;max-width:17em;margin:0 0 18px}.hero .mut{margin:0}.back{margin:0 -120px;padding-top:24px}.back a{color:inherit;text-decoration:none}.back a:hover{color:var(--glow)}
+.hero svg{overflow:visible}.hero .q,.hero .g{animation:q 8s infinite}.hero .g{animation-name:g}@keyframes q{0%,38%{opacity:1}48%,90%{opacity:0}100%{opacity:1}}@keyframes g{0%,38%{opacity:0}48%,90%{opacity:1}100%{opacity:0}}
+nav.cards{display:flex;flex-wrap:wrap;gap:14px 48px;margin:0 -120px;padding:20px 0;border-top:1px solid var(--line)}nav .card{background:none;border:0;padding:0}nav .card b{font-weight:600}nav a.card:hover b{color:var(--glow)}
+.part{position:relative;border:0;margin:170px 0 0;padding:64px 0 0;font-size:clamp(2.5rem,7vw,3.6rem);letter-spacing:-.04em;line-height:1.05;text-align:center}.part small{font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:10px}
+.part::before,h2.big::after{content:"";position:absolute;top:0;left:50%;width:min(860px,96vw);height:120px;transform:translateX(-50%);border-top:2px solid var(--glow);border-radius:50%/100% 100% 0 0;background:radial-gradient(50% 70% at 50% 0,var(--glow),transparent);background-size:100% 100%;opacity:.28;-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent);pointer-events:none}
+.part+h2,.part+.mut+h2{margin-top:72px}.part+.mut{text-align:center;font-size:1.05rem;margin:14px auto 0;max-width:30em}
+h2.big{position:relative;margin:170px 0 14px;padding:64px 0 0;font-size:clamp(2.2rem,6.4vw,3.3rem);letter-spacing:-.04em;line-height:1.08;text-align:center}h2.big::before{content:attr(data-n);display:block;font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:12px}h2.big+.short{text-align:center;margin-bottom:44px}
+.hero h1.long{font-size:clamp(3.4rem,9vw,5.6rem)}nav.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 28px;margin-top:36px}nav.tools b{display:block;margin-top:4px;font-size:1.1rem}.ask{font-family:var(--sans);font-size:.9rem;line-height:1.7;margin-top:28px}.intro{margin-top:44px}
+.short{border:0;padding:0;margin:0 0 26px;font-size:1.36rem;line-height:1.45;color:var(--hi)}.short b{color:var(--glow);font-weight:inherit}
+.cards{font-size:1rem;line-height:1.55;gap:16px;margin:28px 0}.card{border:0;border-radius:16px;padding:20px}.card small{font-size:.85rem}
+.plain{gap:32px}.plain .card{background:none;padding:0}
+.scene{grid-template-columns:repeat(4,1fr);gap:20px}.scene .card p{font-size:.95rem;color:var(--mut);margin-top:2px}.scene svg{margin-bottom:10px}
+.say{gap:0}.say .card{background:none;border-radius:0;padding:4px 24px;border-left:1px solid var(--line)}.say .card:first-child{border:0;padding-left:0}.say .card>b{display:block;font:italic 1.4rem/1.25 var(--read);color:var(--hi);margin-bottom:10px}.say .card p{color:var(--mut)}
+.quote{position:relative;margin:24px 0 40px;font-size:1.6rem;line-height:1.42;color:var(--hi)}.quote::before{content:"";position:absolute;z-index:-1;inset:-60px -140px;background:radial-gradient(50% 50% at 40% 50%,var(--glow),transparent);opacity:.13}.quote b{color:var(--glow);font-weight:inherit}.quote p{margin:0 0 .75em}
+.try{border:0;border-radius:20px;padding:26px;margin:36px 0;background:linear-gradient(160deg,var(--try1),var(--try2));font-size:1rem}
+#dot,#gr{max-width:560px;margin:auto}
+.eq{background:none;border:0;border-radius:0;padding:6px 0;margin:22px 0;font-size:1.3rem;letter-spacing:-.01em}.sym{font-size:.95rem}
+.ex,.math,pre,.more{border:0;border-radius:14px}.ex{font-size:.95em;padding:16px 20px}.more{background:var(--card);padding:14px 20px}
+table{font-size:.95rem;margin:24px 0}th{color:var(--mut);font-weight:500}td,th{padding:12px 14px 12px 0}
+.bars{font-size:1rem}.bars i{height:14px;border-radius:99px}.bx{rx:12px}
+button{border-radius:99px;padding:8px 18px;background:var(--code)}button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 15%,transparent)}
+#toc{display:none;right:20px;bottom:78px;width:min(360px,calc(100vw - 32px));max-height:70vh;padding:18px 12px;background:var(--pop);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px #0005}#toc.open{display:block}#toc a[aria-current]{color:var(--glow);border-color:var(--glow)}
+#tocb{background:var(--pop);color:var(--fg);border:1px solid var(--line);box-shadow:0 6px 24px #0003}
+#bar{position:fixed;z-index:7;top:0;left:0;width:100%;height:3px;background:var(--glow);transform-origin:0 0;transform:scaleX(0)}@supports(animation-timeline:scroll()){#bar{animation:bar linear;animation-timeline:scroll()}}@keyframes bar{to{transform:scaleX(1)}}
+@media(min-width:1000px){.scene,.say,.try,.cards.three{margin-left:-70px;margin-right:-70px}}
+@media(max-width:999px){.hero,.back,nav.cards{margin-left:0;margin-right:0}.hero{grid-template-columns:1fr 260px}.quote::before{inset:-60px -20px}}
+@media(max-width:640px){body{font-size:18.5px}main{padding:0 20px 100px}.hero{grid-template-columns:1fr;min-height:0;padding-top:8px;gap:8px}.hero .art{order:-1;max-width:230px;margin:0 auto}.hero h1{font-size:min(4.6rem,18vw)}.hero h1.long{font-size:min(3.6rem,15vw)}nav.tools{grid-template-columns:1fr 1fr!important}h2.big{margin-top:110px;padding-top:48px}.hero .lead{font-size:1.25rem}nav.cards{gap:14px 32px;margin-top:20px}h2{font-size:1.5rem;margin-top:68px}.part{margin-top:110px;padding-top:48px}.short{font-size:1.2rem}.quote{font-size:1.32rem}.scene{grid-template-columns:1fr 1fr;gap:28px 20px}.say .card,.say .card:first-child{border:0;border-top:1px solid var(--line);padding:18px 0}.try{padding:18px;margin:28px -8px}.try button{padding:8px 13px}.try label{grid-template-columns:104px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.hero .q{animation:none;opacity:0}.hero .g{animation:none;opacity:1}}
+@media print{#bar,.hero::before,#stars{display:none}}
+.dia{max-width:560px;margin:30px auto}.dia svg{overflow:visible}.dia text{font-size:14px;fill:var(--fg)}.dia text.s{font-size:12.5px;fill:var(--mut)}.dim g[data-s]{transition:opacity .25s}.big2{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.card .path{padding-left:20px}.bars.w>div{grid-template-columns:150px 1fr 52px}@media(max-width:640px){.bars.w>div{grid-template-columns:118px 1fr 48px}}
+</style>
+<script>
+/* Use the visitor's own black hole colour from the home page */
+(()=>{let id;try{id=localStorage.getItem('singularity')}catch(e){}if(!/^[0-9A-F]{4}$/.test(id||''))return;const n=parseInt(id,16)*7919+13+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;const c=[[255,150,80],[255,122,140],[196,146,255],[112,184,255],[92,222,196],[255,206,104]][Math.floor(((t^t>>>14)>>>0)/4294967296*6)];const s=document.documentElement.style;s.setProperty('--gd',`rgb(${c.map(v=>v+(255-v)*.25|0)})`);s.setProperty('--gl',`rgb(${c.map(v=>v*.5|0)})`)})();
+</script></head><body><div id="bar"></div><button id="tocb" aria-expanded="false" aria-controls="toc">☰ Contents</button><nav id="toc" aria-label="Contents"><b>Contents</b></nav><main><p class="mut back"><a href="../../index.html">← Alfin Johnson</a></p>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--mut)"/></marker></defs></svg>
+<header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div><h1>ExpJEPA<small>My Notes</small></h1><p class="lead">A model that learns by trying things itself.</p><p class="mut">Last updated: <time datetime="2026-12-18">December 18, 2026</time></p></div><svg class="art" viewBox="0 0 300 300" role="img" aria-label="A small world walks across a map. The squares it has visited light up. The next square is still unknown."><defs><radialGradient id="hg"><stop offset="0" stop-color="var(--glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="170" fill="url(#hg)" opacity=".45"/><rect x="3" y="243" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.5"/><rect x="3" y="183" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.4"/><rect x="63" y="183" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.45"/><rect x="63" y="123" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.35"/><rect x="123" y="123" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.4"/><rect x="123" y="63" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.3"/><rect x="183" y="63" width="54" height="54" rx="7" fill="var(--glow)" opacity="0.22"/><g stroke="var(--net)" opacity=".13"><path d="M0 0V300M0 0H300"/><path d="M60 0V300M0 60H300"/><path d="M120 0V300M0 120H300"/><path d="M180 0V300M0 180H300"/><path d="M240 0V300M0 240H300"/><path d="M300 0V300M0 300H300"/></g><path d="M30 270V210H90V150H150V90H210" fill="none" stroke="var(--glow)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(94 60) rotate(-25) scale(1.25)" fill="var(--fg)" opacity="0.85" /><g fill="none" stroke="var(--glow)" transform="rotate(-18 210 90)"><path d="M186 90A24 6.48 0 0 1 234 90" opacity=".7"/><path d="M182 90A28 7.5600000000000005 0 0 1 238 90" opacity=".7"/><path d="M178 90A32 8.64 0 0 1 242 90" opacity=".7"/></g><circle cx="210" cy="90" r="17" fill="#000" stroke="var(--glow)" stroke-width="2.5"/><g fill="none" stroke="var(--glow)" transform="rotate(-18 210 90)"><path d="M186 90A24 6.48 0 0 0 234 90" opacity=".7"/><path d="M182 90A28 7.5600000000000005 0 0 0 238 90" opacity=".7"/><path d="M178 90A32 8.64 0 0 0 242 90" opacity=".7"/></g><rect x="241" y="1" width="58" height="58" rx="8" fill="var(--patch)" stroke="var(--glow)" stroke-width="2"/><text class="q" x="270" y="42" text-anchor="middle" style="font:700 34px system-ui;fill:var(--glow)">?</text><rect class="g" x="244" y="4" width="52" height="52" rx="6" fill="var(--glow)" opacity=".8"/></svg></header>
+<nav class="cards" aria-label="Parts"><a class="card" href="#p1"><small>Part 1</small><b>The basics</b></a><a class="card" href="#p2"><small>Part 2</small><b>The model</b></a><a class="card" href="#p3"><small>Part 3</small><b>How it decides</b></a><a class="card" href="#p4"><small>Part 4</small><b>Does it work?</b></a><a class="card" href="#p5"><small>Part 5</small><b>Questions I asked</b></a></nav>
+<p class="intro">These are my notes on <a href="https://zheyuanzhang.me/blog/expjepa/">Online World Model Training From Experience</a>. I start with the basics, so you don't need to know anything about AI first.</p>
+<p class="mut">The original is a blog post by Zheyuan Zhang, Daniel Khashabi and Tianmin Shu. It tests one simple game and has not been peer reviewed. The results are theirs. The small examples are made up.</p>
+
+<div class="part" id="p1"><small>Part 1</small>The basics</div>
+<p class="mut">Four small ideas. Everything else is built from them.</p>
+
+<h2 id="guess">1. A model is a guessing machine</h2>
+<p class="short">It has numbers inside that it can change. They are called <b>weights</b>.</p>
+<p>Here is a tiny model with one weight. It guesses the price of pens:</p>
+<div class="eq">guess = weight × number of pens</div>
+<p>Say the weight is 2, and you buy 3 pens. The guess is 2 × 3 = <b>6</b>. But the real price is <b>9</b>. The guess is too low.</p>
+
+<h2 id="learn">2. Learning is making the guess less wrong</h2>
+<p class="short">Guess, compare, change the weight a little. Then do it again.</p>
+<div class="dia"><svg viewBox="0 0 400 150" role="img" aria-label="Guess, compare with the real answer, change the weights, and guess again"><rect class="bx" x="5" y="30" width="110" height="46" rx="9" style=""/><text x="60.0" y="58.0" text-anchor="middle">guess</text><rect class="bx" x="145" y="30" width="110" height="46" rx="9" style=""/><text x="200.0" y="51.0" text-anchor="middle">compare</text><text class="s" x="200.0" y="68.0" text-anchor="middle">with the truth</text><rect class="bx" x="285" y="30" width="110" height="46" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="340.0" y="51.0" text-anchor="middle">change</text><text class="s" x="340.0" y="68.0" text-anchor="middle">the weights</text><path class="ar" d="M117 53H141"/><path class="ar" d="M257 53H281"/><path class="ar" d="M340 80V118H60V82"/><text class="s" x="200" y="138" text-anchor="middle">do it again, many times</text></svg></div><div class="try"><b>Try it: teach the model the price of 3 pens</b><div class="bars"><div><span>Guess</span><i id="pg"></i><em id="pgv"></em></div><div><span>Real price</span><i class="g" style="width:75%"></i><em>9</em></div></div><p class="big2" id="pw"></p><button id="pl">Learn once</button><button id="pr">Start again</button><div class="out" id="po" aria-live="polite"></div></div>
+<p>Big models do the same thing, with millions of weights.</p>
+
+<h2 id="state">3. A picture becomes a list of numbers</h2>
+<p class="short">The list is called a <b>state</b>. It says how things are right now.</p>
+<div class="dia"><svg viewBox="0 0 400 110" role="img" aria-label="A picture of the game goes through the encoder and becomes a list of numbers"><rect x="10" y="10" width="88" height="88" rx="8" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(46 48) rotate(20) scale(0.8)" fill="var(--a)" opacity="1" /><circle cx="78" cy="76" r="5" fill="var(--b)"/><path class="ar" d="M106 54H136"/><rect class="bx" x="142" y="30" width="100" height="48" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="192.0" y="59.0" text-anchor="middle">Encoder</text><path class="ar" d="M246 54H276"/><rect x="284" y="30" width="26" height="11" rx="2" fill="var(--a)" opacity="0.9"/><rect x="284" y="42" width="26" height="11" rx="2" fill="var(--a)" opacity="0.35"/><rect x="284" y="54" width="26" height="11" rx="2" fill="var(--a)" opacity="0.7"/><rect x="284" y="66" width="26" height="11" rx="2" fill="var(--a)" opacity="0.2"/><text x="322" y="50">[0.2, 0.5, ...]</text><text class="s" x="322" y="69">the state</text></svg></div><p>The part that does this is the <b>encoder</b>. You can think of a state like this: "the T is here, turned this much, and the dot is there."</p>
+<p class="mut">That is a simple way to picture it. The real list has 192 numbers, and nobody decides what each one means.</p>
+
+<h2 id="distance">4. Distance: how different are two lists?</h2>
+<p class="short"><b>Small distance</b> means almost the same. <b>Big distance</b> means very different.</p>
+<div class="scroll"><table><tr><th></th><th>1st number</th><th>2nd number</th></tr><tr><td><b>Now</b></td><td>0.2</td><td>0.5</td></tr><tr><td><b>Goal</b></td><td>0.8</td><td>0.5</td></tr><tr><td><b>Gap</b></td><td>0.6</td><td>0</td></tr><tr><td><b>Gap × gap</b></td><td>0.36</td><td>0</td></tr></table></div>
+<div class="eq">distance = 0.36 + 0 = 0.36</div>
+<p>ExpJEPA uses this twice: to see <b>how wrong a guess is</b>, and to see <b>how far it is from the goal</b>.</p>
+
+<div class="part" id="p2"><small>Part 2</small>The model</div>
+<p class="mut">What ExpJEPA is made of, and how the parts work together.</p>
+
+<h2 id="game">5. The game</h2>
+<p class="short">Push the T until the game looks like the <b>goal picture</b>.</p>
+<div class="dia"><svg viewBox="0 0 400 200" role="img" aria-label="Left: the game now, with a T block and a dot. Right: the goal picture, with the T in a new place."><rect x="10" y="10" width="160" height="160" rx="8" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(65 65) rotate(30) scale(0.8)" fill="var(--a)" opacity="1" /><circle cx="135" cy="110" r="5" fill="var(--b)"/><rect x="230" y="10" width="160" height="160" rx="8" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(335 120) rotate(-35) scale(0.8)" fill="var(--a)" opacity="1" /><circle cx="365" cy="95" r="5" fill="var(--b)"/><path class="ar" d="M178 90H222"/><text x="90" y="192" text-anchor="middle">now</text><text x="310" y="192" text-anchor="middle">goal picture</text></svg></div><p>The orange dot is the player. It can only push. To turn the T, it must push in the right place.</p>
+<p>Nobody tells the model the rules. It must find out <b>what each push does</b>.</p>
+
+<h2 id="architecture">6. The architecture</h2>
+<p class="short">It guesses the <b>next state</b>, then checks it against what really happened.</p>
+<div class="try dim"><b id="at"></b><div class="dia" style="margin:14px auto"><svg viewBox="0 0 400 470" role="img" aria-label="ExpJEPA: the picture now goes through the encoder to a state. The state and the action go through the predictor to a guessed next state. The real next picture goes through the same encoder to the real next state. The two are compared.">
+<g data-s="1"><rect x="50" y="8" width="72" height="72" rx="8" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(78 38) rotate(20) scale(0.8)" fill="var(--a)" opacity="1" /><circle cx="106" cy="62" r="5" fill="var(--b)"/><text class="s" x="86" y="97" text-anchor="middle">picture now</text></g>
+<g data-s="2"><path class="ar" d="M86 103V121"/><rect class="bx" x="31" y="126" width="110" height="40" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="86.0" y="151.0" text-anchor="middle">Encoder</text><path class="ar" d="M86 169V185"/><rect x="73" y="190" width="26" height="11" rx="2" fill="var(--a)" opacity="0.9"/><rect x="73" y="202" width="26" height="11" rx="2" fill="var(--a)" opacity="0.35"/><rect x="73" y="214" width="26" height="11" rx="2" fill="var(--a)" opacity="0.7"/><rect x="73" y="226" width="26" height="11" rx="2" fill="var(--a)" opacity="0.2"/><text class="s" x="64" y="218" text-anchor="end">state</text></g>
+<g data-s="3"><rect class="bx" x="150" y="166" width="92" height="26" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="196.0" y="184.0" text-anchor="middle">Planner</text><path class="ar" d="M196 194V208"/><rect class="bx" x="150" y="212" width="92" height="38" rx="9" style="stroke:var(--b)"/><text x="196.0" y="229.0" text-anchor="middle">action</text><text class="s" x="196.0" y="246.0" text-anchor="middle">push left</text><path class="ar" d="M196 252V280H146"/></g>
+<g data-s="4"><path class="ar" d="M86 241V255"/><rect class="bx" x="31" y="260" width="110" height="40" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="86.0" y="285.0" text-anchor="middle">Predictor</text><path class="ar" d="M86 303V319"/><rect x="73" y="324" width="26" height="11" rx="2" fill="var(--a)" opacity="0.5"/><rect x="73" y="336" width="26" height="11" rx="2" fill="var(--a)" opacity="0.8"/><rect x="73" y="348" width="26" height="11" rx="2" fill="var(--a)" opacity="0.3"/><rect x="73" y="360" width="26" height="11" rx="2" fill="var(--a)" opacity="0.6"/><text class="s" x="108" y="345">guessed</text><text class="s" x="108" y="360">next state</text></g>
+<g data-s="5"><path d="M145 146H255" fill="none" stroke="var(--a)" stroke-width="2" stroke-dasharray="3 5"/><text class="s" x="200" y="138" text-anchor="middle">same one</text><rect x="278" y="8" width="72" height="72" rx="8" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.5"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(300 44) rotate(-8) scale(0.8)" fill="var(--a)" opacity="1" /><circle cx="320" cy="46" r="5" fill="var(--b)"/><text class="s" x="314" y="97" text-anchor="middle">real next picture</text><path class="ar" d="M314 103V121"/><rect class="bx" x="259" y="126" width="110" height="40" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="314.0" y="151.0" text-anchor="middle">Encoder</text><path class="ar" d="M314 169V319"/><rect x="301" y="324" width="26" height="11" rx="2" fill="var(--a)" opacity="0.6"/><rect x="301" y="336" width="26" height="11" rx="2" fill="var(--a)" opacity="0.75"/><rect x="301" y="348" width="26" height="11" rx="2" fill="var(--a)" opacity="0.35"/><rect x="301" y="360" width="26" height="11" rx="2" fill="var(--a)" opacity="0.5"/><text class="s" x="336" y="345">real</text><text class="s" x="336" y="360">next state</text></g>
+<g data-s="6"><path class="ar" d="M86 376V394"/><path class="ar" d="M314 376V394"/><rect class="bx" x="31" y="399" width="338" height="38" rx="9" style=""/><text x="200.0" y="423.0" text-anchor="middle">How far apart? This is the guess error.</text></g>
+<g data-s="7"><path d="M24 418H10V146H26M10 280H26" fill="none" stroke="var(--b)" stroke-width="2" stroke-dasharray="5 4"/><text x="200" y="460" text-anchor="middle" style="fill:var(--b)">learn: change the weights</text></g></svg></div><button id="ab">Back</button><button id="an">Next</button><div class="out" id="ad" aria-live="polite" style="min-height:4.6em;font-size:1.05rem"></div></div>
+<div class="scroll"><table><tr><th>Part</th><th>Its job</th></tr><tr><td><b>Encoder</b></td><td>Picture → state</td></tr><tr><td><b>Predictor</b></td><td>State + action → guessed next state</td></tr><tr><td><b>Planner</b></td><td>Uses the predictor to choose the next moves</td></tr></table></div>
+<p><b>Who makes the real next picture?</b> The game does. The model pushes, the T moves, and the game shows the new picture. Nobody tells the model which move is right.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-teacher">Does someone have to watch and tell it the right move?</a></p>
+<p><b>Can it cheat?</b> Yes, like every JEPA: it could give the same state for every picture. <a href="how-jepa-works.html#w-spread">SIGReg</a>, the "spread out" rule, stops this.</p>
+<p class="mut">Most of the encoder is a ready-made vision model (DINOv3) that stays frozen. Only a small last layer of it learns. The predictor also sees a few earlier states and actions. This design is called LeWorldModel.</p>
+
+<h2 id="loop">7. It learns from its own experience</h2>
+<p class="short">Nobody gives it examples. It plays, and learns from what happened.</p>
+<div class="dia"><svg viewBox="0 0 400 250" role="img" aria-label="The loop: act in the game, save what happened, train the JEPA, plan the next moves, and act again"><rect class="bx" x="20" y="15" width="140" height="56" rx="9" style=""/><text x="90.0" y="41.0" text-anchor="middle">1. Act</text><text class="s" x="90.0" y="58.0" text-anchor="middle">push things around</text><rect class="bx" x="240" y="15" width="140" height="56" rx="9" style=""/><text x="310.0" y="41.0" text-anchor="middle">2. Save</text><text class="s" x="310.0" y="58.0" text-anchor="middle">what happened</text><rect class="bx" x="240" y="165" width="140" height="56" rx="9" style="stroke:var(--a);stroke-width:2.5"/><text x="310.0" y="191.0" text-anchor="middle">3. Train</text><text class="s" x="310.0" y="208.0" text-anchor="middle">the JEPA</text><rect class="bx" x="20" y="165" width="140" height="56" rx="9" style=""/><text x="90.0" y="191.0" text-anchor="middle">4. Plan</text><text class="s" x="90.0" y="208.0" text-anchor="middle">the next moves</text><path class="ar" d="M164 43H236"/><path class="ar" d="M310 75V161"/><path class="ar" d="M236 193H164"/><path class="ar" d="M90 161V75"/><text class="s" x="200" y="123" text-anchor="middle">again and again</text></svg></div><p><b>Where does it save?</b> In a memory called the <b>replay buffer</b>. It is a long list that keeps the newest 1 million moves:</p>
+<div class="scroll"><table><tr><th>Picture before</th><th>Action</th><th>Picture after</th></tr><tr><td>T on the left</td><td>push right</td><td>T in the middle</td></tr><tr><td>T in the middle</td><td>push up</td><td>T did not move</td></tr></table></div>
+<p><b>What happens in "Train"?</b> It takes 128 short pieces from this memory, picked at random. It guesses, measures the loss, and changes the weights.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-script">Does the planner follow a script?</a></p>
+<p>At first its guesses are useless, so it moves <b>at random</b>. As it learns, it uses its own plans more and more, up to 90% of the time.</p>
+<p class="mut">The weights change once after every 128 moves. A full run is 100,000 training steps, or 12.8 million moves.</p>
+
+<div class="part" id="p3"><small>Part 3</small>How it decides</div>
+<p class="mut">Learning and being tested are two different jobs.</p>
+
+<h2 id="two-jobs">8. Two stages</h2>
+<p class="short">First it <b>explores</b> to learn. Later it <b>uses</b> what it learned.</p>
+<div class="cards"><div class="card"><small>Stage 1</small><br><b>Learning</b><p>"What happens if I push here?"</p><p>It looks for things it does <b>not</b> know yet.</p></div><div class="card"><small>Stage 2</small><br><b>The test</b><p>"How do I get to the goal picture?"</p><p>It picks what brings it <b>closest</b> to the goal.</p></div></div>
+<p>It is like a new city. First you walk around and learn the streets. Later you need the station, and you use the map in your head.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-align">If it keeps exploring, how will it ever align the T?</a></p>
+
+<h2 id="plan">9. The test: imagine, then move</h2>
+<p class="short">It imagines many plans and does the one that ends <b>closest to the goal</b>.</p>
+<div class="dia"><svg viewBox="0 0 400 235" role="img" aria-label="Three imagined plans. Plan B ends closest to the goal."><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(52 118) rotate(0) scale(1.1)" fill="var(--a)" opacity="1" /><text class="s" x="52" y="164" text-anchor="middle">now</text><g fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 6"><path d="M85 105C140 60 190 40 236 40"/><path d="M85 130C140 175 190 200 236 200"/></g><path d="M85 118C140 118 190 118 228 118" fill="none" stroke="var(--a)" stroke-width="3" stroke-dasharray="4 6"/><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(262 38) rotate(70) scale(0.9)" fill="var(--mut)" opacity="0.6" /><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(258 118) rotate(-32) scale(0.9)" fill="var(--a)" opacity="0.75" /><path d="M-20 -14H20V-3H6V22H-6V-3H-20Z" transform="translate(262 200) rotate(160) scale(0.9)" fill="var(--mut)" opacity="0.6" /><text x="150" y="45" text-anchor="middle">A</text><text x="150" y="108" text-anchor="middle" style="fill:var(--a);font-weight:700">B</text><text x="150" y="206" text-anchor="middle">C</text><text class="s" x="292" y="43">distance 0.70</text><text x="292" y="123" style="fill:var(--a);font-weight:700">0.05 ✓</text><text class="s" x="292" y="205">distance 0.90</text></svg></div><ol class="path"><li>Turn the goal picture into a state.</li><li>Imagine a plan. The predictor guesses where it ends.</li><li>Measure the distance from that end to the goal.</li><li>Do this for many plans, and keep the best.</li></ol>
+<p>Here it picks <b>B</b>. It never had to try A or C for real.</p>
+<p class="mut">The real planner imagines 300 plans, keeps the best 30, makes new plans similar to those, and repeats this 30 times. Each plan is 25 moves long. The method is called CEM.</p>
+
+<h2 id="explore">10. Learning: what should it try?</h2>
+<p class="short">This is the big question of the post. What it tries decides what it can learn.</p>
+<div class="cards"><div class="card"><b>Random</b><p>Move anywhere.</p><p class="mut">It almost never touches the T.</p></div><div class="card"><b>Curiosity</b><p>Go where its own guesses are wrong.</p><p class="mut">It keeps the T moving most of the time.</p></div><div class="card"><b>Old goals again</b><p>Repeat pushes it has already done.</p><p class="mut">These goals can be reached, but they are not new.</p></div><div class="card"><b>Goals from an AI</b><p>Claude Code writes a small program that sets practice goals.</p><p class="mut">It improves the program as the model learns.</p></div></div>
+<p>They also tried random goals, and AI goals together with curiosity.</p>
+
+<h2 id="curiosity">11. Curiosity</h2>
+<p class="short"><b>A wrong guess means "I can learn something here."</b></p>
+<p>The guess error now has two jobs. It changes the weights, and it shows where to explore.</p>
+<div class="try"><b>Try it: let curiosity choose</b><p class="mut" style="margin-top:0">The bars show how wrong its guess is for each action.</p><div class="bars" id="cb"></div><button id="cn">Practice one</button><button id="cr">Start again</button><div class="out" id="co" aria-live="polite"></div></div>
+<p>It always picks the <b>longest bar</b>. After practice, that bar gets shorter, and something else becomes more interesting.</p>
+<p class="mut">The real one also looks ahead. A small extra network guesses how much surprise will come <i>later</i>, so it learns that walking up to the T is worth it.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-good">Why doesn't it try what it is already good at?</a></p>
+
+<div class="part" id="p4"><small>Part 4</small>Does it work?</div>
+<p class="mut">Better than random, but not yet as good as learning from an expert.</p>
+
+<h2 id="results">12. The results</h2>
+<p class="short">Any smart way of exploring beats random. <b>No single way wins everything.</b></p>
+<div class="try"><b>How much of the goal T is covered?</b><button id="r0" aria-pressed="true">At its best moment</button><button id="r1" aria-pressed="false">At the end</button><div class="bars w" id="rb" style="margin-top:16px"></div><div class="out" id="ro" aria-live="polite"></div></div>
+<p class="mut">Average of three runs, from Table 2 of the post. The expert model is only there to compare. It learned from recordings of a scripted expert, not from its own play.</p>
+<p><b>Why is random so weak?</b> The T moves in only 2% of what it sees. With curiosity, the T moves in 78%.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-both">Is curiosity or practice goals better?</a></p>
+
+<h2 id="weak">13. What is still weak</h2>
+<p class="short">It often gets close to the goal, and then <b>spoils it</b>.</p>
+<p>Nothing tells it "you are done, stop". So it keeps planning, and small mistakes push the T away again. That is why the score at the end is lower than at the best moment.</p>
+<ul class="path"><li>It is one simple game, not a real robot.</li><li>Learning from expert recordings is still better at pushing.</li><li>It needs 12.8 million moves. A real robot can't practice that much easily.</li></ul>
+
+<h2 id="use">14. Where could it be used?</h2>
+<p class="short">Where trying is <b>safe and cheap</b>, and <b>no expert</b> can show the way.</p>
+<p class="mut">The post only tests one game. These uses are my own thoughts.</p>
+<div class="scroll"><table><tr><th>Situation</th><th>Better way</th><th>Why</th></tr><tr><td><b>Robot walking on Mars, with a good simulator</b></td><td>Trying</td><td>No one has walked there, and trying in a simulator is safe.</td></tr><tr><td><b>Robot handing tools to surgeons</b></td><td>Recordings of nurses</td><td>A wrong try can hurt someone, and experts already exist.</td></tr><tr><td><b>Games and virtual worlds</b></td><td>Trying</td><td>Trying is free and can't break anything.</td></tr></table></div>
+<p>The big idea: <b>learn the world first, and get the task later.</b> A baby plays with blocks before anyone asks it to stack them.</p>
+
+<h2 id="why-care">15. Why I find it interesting</h2>
+<p class="short">It learns <b>what its actions cause</b>, by acting.</p>
+<p>In my <a href="how-jepa-works.html#what-i-think">JEPA notes</a> I wrote that to plan, a model must predict what its actions will cause. Most models learn that from recordings. This one finds it out by itself.</p>
+
+<div class="part" id="p5"><small>Part 5</small>Questions I asked</div>
+<p class="mut">Things I wondered about while learning. Open the ones you want.</p>
+
+<h2 id="q-all">About exploring</h2>
+<details class="more" id="q-teacher"><summary>Does someone have to watch and tell it the right move?</summary>
+<p>No. The real next picture only says <b>what happened</b>. It does not say what the model should have done.</p>
+<p>It is like pushing a cup on a table. You guess where it will go, you push, and you look. Your eyes show you the answer. You don't need a teacher.</p></details>
+<details class="more" id="q-script"><summary>Does the planner follow a script?</summary>
+<p>No. The planner asks the <b>predictor</b> "what would happen if I did this?" for many plans, and picks the best one.</p>
+<p>The game has fixed rules, like real physics. But it only shows what happened <b>after</b> a move. It never says which move to make.</p></details>
+<details class="more" id="q-align"><summary>If it keeps exploring, how will it ever align the T?</summary>
+<p>Exploring does not align it. It teaches the model <b>what each push does</b>. In the test, curiosity is off. The model gets a goal picture, imagines plans, and picks the one that ends closest to it.</p><p>It can only imagine a spin correctly if it has <b>tried spinning</b> before.</p></details>
+<details class="more" id="q-good"><summary>Why doesn't it try what it is already good at?</summary>
+<p>Because it would learn almost nothing. Say you got 99% in history and 60% in math. Study math tonight.</p><p>In the exam it is different. Then you use what you know best. That is the test stage.</p></details>
+<details class="more" id="q-both"><summary>Is curiosity or practice goals better?</summary>
+<p>It depends on what you measure. AI goals got closest at the best moment (64.0%). Curiosity kept the T in place better until the end (37.9%).</p><p>AI goals together with curiosity came close to both: 63.8% and 34.3%.</p></details>
+
+<h2 id="check-yourself">Check yourself</h2>
+<p>Say your answer out loud before opening each one.</p>
+<details><summary>A hospital robot must hand tools to surgeons. Should it learn by trying, or from recordings of nurses?</summary><p>From recordings. Trying near patients is not safe, and the experts already exist.</p></details>
+<details><summary>The weight is 4, you buy 3 pens, and the real price is 9. Should the weight go up or down?</summary><p>Down. The guess is 4 × 3 = 12, which is too high.</p></details>
+<details><summary>What does the predictor need, and what does it give?</summary><p>It needs the state now and an action. It gives a guess of the next state.</p></details>
+<details><summary>It is <b>learning</b>. Its guess errors are: push up 0.60, push down 0.02, spin 0.25. What does curiosity pick?</summary><p>Push up, because that guess is the most wrong.</p></details>
+<details><summary>It is the <b>test</b>. Plan A ends 0.60 from the goal, and plan B ends 0.10 from it. Which one does it pick?</summary><p>Plan B. In the test, only the distance to the goal matters.</p></details>
+<details><summary>Why does random moving teach it so little?</summary><p>The dot almost never touches the T, so the model rarely sees what a push does.</p></details>
+
+<h2 id="next">Read next</h2>
+<div class="cards"><a class="card" href="how-jepa-works.html" style="text-decoration:none;color:var(--fg)"><small>Blog</small><br><b>JEPA: My Notes</b><p>How a model learns by guessing what is hidden.</p></a><a class="card" href="stepjepa.html" style="text-decoration:none;color:var(--fg)"><small>Blog</small><br><b>StepJEPA: My Notes</b><p>How a model can think in numbers, not words.</p></a></div>
+<h2 id="credits">Sources and credits</h2>
+<p>Have a question, or found a mistake? Email me at <a href="mailto:40-rattle-anatomy@icloud.com">40-rattle-anatomy@icloud.com</a>.</p>
+<ul class="path"><li><a href="https://zheyuanzhang.me/blog/expjepa/">Online World Model Training From Experience</a>: Zhang, Khashabi and Shu, December 2026. All results and settings on this page come from here.</li><li><a href="https://arxiv.org/abs/2603.19312">LeWorldModel</a>: Maes et al., 2026. The JEPA model it uses.</li><li><a href="https://arxiv.org/abs/2511.08544">LeJEPA</a>: Balestriero and LeCun, 2025. It introduced SIGReg.</li><li><a href="https://arxiv.org/abs/1705.05363">Curiosity-driven Exploration</a>: Pathak et al., 2017. An earlier way to explore with guess errors.</li></ul>
+</main><script>
+const $=i=>document.getElementById(i);
+(()=>{const f=x=>x.toFixed(2);let w=2,n=0;
+function pen(){const g=3*w,d=g-9;$('pg').style.width=Math.min(100,g/12*100)+'%';$('pgv').textContent=f(g);$('pw').textContent=`weight = ${f(w)}`;$('po').textContent=n==0?'The guess is too low. Press "Learn once".':Math.abs(d)<.05?`After ${n} tries, the guess is almost perfect. The model found the price of one pen: about 3.`:`Try ${n}: the guess is still ${f(-d)} too low, so the weight goes up a little more.`}
+$('pl').onclick=()=>{w-=.03*2*(3*w-9)*3;n++;pen()};$('pr').onclick=()=>{w=2;n=0;pen()};pen();
+const A=[['The picture now','The model sees the game as a picture.'],['Make a state','The encoder turns the picture into a list of numbers.'],['Choose an action','The planner picks a move. For example: push left. At the very start, moves are random.'],['Guess what happens','The predictor takes the state and the action. It guesses the next state.'],['See what really happened','The game does the push and shows a new picture. The same encoder turns that picture into the real next state.'],['Compare','How far is the guess from the real one? That distance is the guess error.'],['Learn','The error changes the weights of the predictor and the last layer of the encoder. The next guess is a little better.']];let p=1;
+function ar(){document.querySelectorAll('.dim [data-s]').forEach(g=>{const s=+g.dataset.s;g.style.opacity=s<=p?1:.13});$('at').textContent=`Step ${p} of 7: ${A[p-1][0]}`;$('ad').textContent=A[p-1][1];$('ab').disabled=p==1;$('an').disabled=p==7}
+$('an').onclick=()=>{p++;ar()};$('ab').onclick=()=>{p--;ar()};ar();
+const S=[['Push up',.6],['Push down',.1],['Spin',.9]];let E,c,m;
+function cu(t){$('cb').innerHTML=S.map((s,i)=>`<div><span>${s[0]}</span><i${i==c?'':' class="g"'} style="width:${E[i]*100}%"></i><em>${f(E[i])}</em></div>`).join('');$('co').innerHTML=t}
+const z=()=>{E=S.map(s=>s[1]);c=-1;cu('Which one will it pick? Guess first, then press "Practice one".')};
+$('cn').onclick=()=>{m=Math.max(...E);c=E.indexOf(m);E[c]=m*.4;cu(`It picked <b>${S[c][0]}</b>, because that guess was the most wrong. After practice, the error fell from ${f(m)} to ${f(E[c])}.`+(Math.max(...E)<.06?'<br>Now nothing surprises it much.':''))};$('cr').onclick=z;z();
+const R=[['Random',51.4,12.7],['Random goals',59.2,25.9],['Old goals again',60.9,27.5],['Curiosity',59.2,37.9],['AI goals',64,32],['AI goals + curiosity',63.8,34.3],['Expert',70,50.5]];
+function re(k){$('r0').setAttribute('aria-pressed',!k);$('r1').setAttribute('aria-pressed',!!k);const b=Math.max(...R.slice(0,6).map(r=>r[1+k]));$('rb').innerHTML=R.map((r,i)=>`<div><span>${r[0]}</span><i${r[1+k]==b?'':' class="g"'} style="width:${r[1+k]}%"></i><em>${r[1+k].toFixed(1)}%</em></div>`).join('');$('ro').innerHTML=k?'<b>Curiosity</b> is best at the end. It keeps the T in place better than the others.':'<b>AI goals</b> get closest at some point in the test.'}
+$('r0').onclick=()=>re(0);$('r1').onclick=()=>re(1);re(0)})();
+(()=>{const n=$('toc'),b=$('tocb'),H=[...document.querySelectorAll('main .part[id],main h2[id]')],L=H.map(h=>{const a=document.createElement('a'),p=h.className=='part';a.href='#'+h.id;a.className=p?'l1':h.tagName=='H2'?'l2':'l3';a.textContent=p?h.firstChild.textContent+': '+h.lastChild.textContent:h.textContent;n.append(a);return a});
+const open=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Close':'☰ Contents';if(o)show()};let cur=-1;
+const show=()=>{const a=L[cur];if(a&&n.clientHeight){const t=a.offsetTop;if(t<n.scrollTop+40||t>n.scrollTop+n.clientHeight-80)n.scrollTop=t-n.clientHeight/3}};
+const spy=()=>{let i=-1;H.forEach((h,k)=>{if(h.getBoundingClientRect().top<120)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=H.length-1;if(i==cur)return;if(L[cur])L[cur].removeAttribute('aria-current');cur=i;if(L[i])L[i].setAttribute('aria-current','true');show()};
+b.onclick=()=>open(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))open(false)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&n.classList.contains('open')){open(false);b.focus()}});document.addEventListener('click',e=>{if(!n.contains(e.target)&&e.target!=b)open(false)});
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy()})();
+
+(()=>{const f=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=="DETAILS"){e.open=true;e.scrollIntoView()}};addEventListener("hashchange",f);document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#q-"]');if(a&&a.hash==location.hash)f()});f()})();
+(()=>{const c=$('stars'),d=Math.min(devicePixelRatio||1,2),draw=()=>{const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d,d);x.fillStyle='#fff';let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<w*h/6000;i++){const a=r()*w,b=r()*h;x.globalAlpha=(.15+r()*.55)*Math.max(0,1-b/h);x.beginPath();x.arc(a,b,.4+r()*.9,0,7);x.fill()}};draw();addEventListener('resize',draw)})();
+</script></body></html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StepJEPA: My Notes | Alfin Johnson</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+:root{--bg:#fbfaf7;--fg:#23262b;--mut:#646a73;--line:#dcd9d0;--card:#fff;--a:#1f5fbf;--b:#c2541b;--code:#f1efe8}
+@media(prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e6e6e3;--mut:#a0a6af;--line:#363a41;--card:#1f2227;--a:#7fb0ff;--b:#ff9d66;--code:#262a30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:48px 20px 96px}h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}h2{font-size:1.5rem;margin:64px 0 8px;line-height:1.3}h3{font-size:1.1rem;margin:30px 0 4px}
+p{margin:12px 0}.mut{color:var(--mut)}a{color:var(--a)}
+.math{font:1rem/1.8 system-ui,sans-serif;background:var(--code);padding:12px 18px;border-radius:8px;overflow-x:auto;margin:14px 0}
+pre{background:var(--code);padding:14px 18px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.55}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.try{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px;margin:22px 0}.try>b:first-child{display:block;margin-bottom:6px}
+svg{display:block;width:100%;height:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+label{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:.92rem;margin:8px 0}input{width:100%;accent-color:var(--a)}
+button{font:inherit;font-size:.9rem;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);cursor:pointer;margin:4px 4px 4px 0}button[aria-pressed=true]{border-color:var(--a);color:var(--a);font-weight:600}
+.out{font-size:.95rem;min-height:3.2em;margin-top:10px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:14px 0}td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer}text{fill:var(--mut);font-size:12px}
+.bx{fill:var(--code);stroke:var(--mut);stroke-width:1.5}svg .bt{fill:var(--fg);font-size:15px;text-anchor:middle}.ar{fill:none;stroke:var(--mut);stroke-width:2;marker-end:url(#ah)}.pipe g{transition:opacity .25s}.on .bx{stroke:var(--a);stroke-width:3}button:disabled{opacity:.4;cursor:default}
+#ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{flex:1 1 112px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}.chip small{display:block;color:var(--mut)}.chip span{font-size:.9rem;font-variant-numeric:tabular-nums}.cur{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+@media(prefers-reduced-motion:reduce){.pipe g{transition:none}}
+svg text{font-size:13px}.wide{margin:20px 0}.wide>svg{min-width:600px}
+.part{margin:96px 0 0;padding-top:22px;border-top:4px solid var(--a);font-size:1.9rem;font-weight:700;line-height:1.25}.part small,nav small{display:block;font-size:.85rem;font-weight:400;color:var(--mut)}.part+h2{margin-top:32px}nav a.card{text-decoration:none;color:var(--fg)}nav a.card:hover{border-color:var(--a)}
+.maskrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.maskrow>svg{flex:1 1 200px}.sw{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-2px;margin-right:6px}.path li{margin:10px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.three{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.three{grid-template-columns:1fr}}.card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px}.card p{margin:4px 0}.card small{color:var(--mut)}
+.zr{display:flex;align-items:center;gap:8px;font-size:1.9rem;margin:8px 0}.zr i{width:44px;height:34px;background:var(--a);border-radius:5px}
+.bars>div{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font-size:.95rem;margin:6px 0}.bars i{height:22px;background:var(--a);border-radius:0 4px 4px 0}.bars i.g{background:var(--mut);opacity:.6}.bars em{font-style:normal}
+html{scroll-behavior:smooth}h2,h3,.part{scroll-margin-top:24px}
+#toc{position:fixed;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;font-size:.88rem;line-height:1.4}#toc>b{display:block;margin:0 0 8px 10px}
+#toc a{display:block;padding:5px 10px;color:var(--mut);text-decoration:none;border-left:3px solid transparent}#toc a:hover{color:var(--fg)}#toc .l1{margin-top:14px;font-weight:700;color:var(--fg)}#toc .l3{padding-left:28px;font-size:.82rem}#toc a[aria-current]{color:var(--a);border-color:var(--a);font-weight:600}
+#tocb{position:fixed;right:16px;bottom:16px;z-index:6;margin:0;padding:10px 16px;background:var(--a);color:var(--bg);border-color:var(--a);font-weight:600}
+@media print{#toc,#tocb{display:none}body{padding-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ph{display:none;margin:20px 0}.ph svg{margin:auto}.ph .dn{text-align:center;color:var(--mut);font-size:1.5rem;line-height:1;margin:8px 0}.wds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.wds span,.wds b{padding:4px 9px;border-radius:6px;background:var(--code);border:1px solid var(--line);font-size:.9rem}.wds b{background:var(--a);color:var(--bg);border-radius:18px;padding:6px 14px}
+@media(max-width:640px){.lg{display:none}.ph{display:block}body{font-size:17px}main{padding:32px 16px 88px}h1{font-size:1.8rem}h2{margin-top:48px}.part{margin-top:64px;font-size:1.6rem}.cards{grid-template-columns:1fr}nav.cards{grid-template-columns:1fr 1fr}.card>svg{max-width:320px;margin:0 auto 8px}.try{padding:14px}button{min-height:44px}pre{font-size:.76rem;padding:12px 14px}.bars>div{grid-template-columns:104px 1fr 52px;gap:8px}#at text,#jobs text{font-size:17px!important}.path{padding-left:24px}}
+.more{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 16px;margin:16px 0}.more summary{color:var(--a);font-weight:600}
+h4{font-size:1.12rem;margin:34px 0 6px;padding-top:14px;border-top:1px solid var(--line)}.eq{background:var(--card);border-left:4px solid var(--a);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:1.06rem;font-weight:600;line-height:1.7}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5}.fr>span{padding:4px 8px}.fr>span:first-child{border-bottom:2px solid var(--fg)}.sym{margin:8px 0 14px;padding-left:22px;font-size:.95rem;color:var(--mut)}.sym b{color:var(--fg)}.sym li{margin:4px 0}.ex{background:var(--code);border-radius:8px;padding:12px 16px}sup{line-height:0}
+.short{font-size:1.1rem;border-left:4px solid var(--a);padding:2px 0 2px 16px;margin:12px 0 22px}.ask{font-size:.92rem;color:var(--mut);margin:22px 0 0}.part+.mut{margin-top:4px}details.more[id]{scroll-margin-top:24px}
+</style>
+<style>
+/* The look: same night sky as the home page */
+:root{color-scheme:light dark;--bg:#f7f7fb;--fg:#23252e;--hi:#0e1017;--mut:#5b6170;--line:#1b1f2e24;--card:#fff;--a:#1f5fbf;--b:#b84a12;--code:#1b1f2e0d;--try1:#fff;--try2:#ffffffa6;--pop:#fff;--sky:#dcd6f3;--patch:#fff;--net:#1b1f2e;--star:0;--glow:var(--gl,#6a43a8);--sans:system-ui,sans-serif;--read:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d13;--fg:#e9ebf0;--hi:#fff;--mut:#a3aab8;--line:#ffffff1f;--card:#ffffff0a;--a:#7fb0ff;--b:#ff9d66;--code:#ffffff0f;--try1:#ffffff12;--try2:#ffffff07;--pop:#1b1f2b;--sky:#1d2038;--patch:#0d0f17;--net:#fff;--star:1;--glow:var(--gd,#d3adff)}}
+html{background:var(--bg)}body{font:20px/1.7 var(--read);overflow-x:clip;padding:0;background:none}svg{font-family:var(--sans)}main{position:relative;z-index:0;max-width:720px;padding:0 24px 120px}
+h1,h2,h3,h4,.part,nav,table,button,label,.cards,.try,.out,.bars,.math,.eq,.sym,.ph,.mut,summary,#toc{font-family:var(--sans)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+h2{font-size:1.75rem;letter-spacing:-.02em;margin:88px 0 10px}h3{font-size:1.15rem;margin-top:40px}
+h3[id^="w-"],h3#decide{font-size:1.5rem;letter-spacing:-.02em;margin:110px 0 8px}h4{border:0;padding:0;margin:48px 0 6px}
+p.mut{font-size:.84rem;line-height:1.6}
+.hero{position:relative;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;min-height:min(620px,86vh);margin:0 -120px;padding:24px 0 8px}
+.hero::before{content:"";position:absolute;z-index:-2;top:-120px;bottom:-60px;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(60% 75% at 72% 48%,var(--sky) 0,var(--bg) 100%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+#stars{position:absolute;z-index:-1;top:-120px;left:50%;width:100vw;height:calc(100% + 120px);transform:translateX(-50%);pointer-events:none;opacity:var(--star)}
+.hero h1{font-size:clamp(4.2rem,13vw,7.4rem);line-height:.92;letter-spacing:-.055em;margin:0 0 26px}.hero h1 small{display:block;font-size:1.3rem;line-height:1.3;letter-spacing:0;font-weight:600;color:var(--glow);margin-top:18px}
+.hero .lead{font-size:1.45rem;line-height:1.45;max-width:17em;margin:0 0 18px}.hero .mut{margin:0}.back{margin:0 -120px;padding-top:24px}.back a{color:inherit;text-decoration:none}.back a:hover{color:var(--glow)}
+.hero svg{overflow:visible}.hero .q,.hero .g{animation:q 8s infinite}.hero .g{animation-name:g}@keyframes q{0%,38%{opacity:1}48%,90%{opacity:0}100%{opacity:1}}@keyframes g{0%,38%{opacity:0}48%,90%{opacity:1}100%{opacity:0}}
+nav.cards{display:flex;flex-wrap:wrap;gap:14px 48px;margin:0 -120px;padding:20px 0;border-top:1px solid var(--line)}nav .card{background:none;border:0;padding:0}nav .card b{font-weight:600}nav a.card:hover b{color:var(--glow)}
+.part{position:relative;border:0;margin:170px 0 0;padding:64px 0 0;font-size:clamp(2.5rem,7vw,3.6rem);letter-spacing:-.04em;line-height:1.05;text-align:center}.part small{font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:10px}
+.part::before,h2.big::after{content:"";position:absolute;top:0;left:50%;width:min(860px,96vw);height:120px;transform:translateX(-50%);border-top:2px solid var(--glow);border-radius:50%/100% 100% 0 0;background:radial-gradient(50% 70% at 50% 0,var(--glow),transparent);background-size:100% 100%;opacity:.28;-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent);pointer-events:none}
+.part+h2,.part+.mut+h2{margin-top:72px}.part+.mut{text-align:center;font-size:1.05rem;margin:14px auto 0;max-width:30em}
+h2.big{position:relative;margin:170px 0 14px;padding:64px 0 0;font-size:clamp(2.2rem,6.4vw,3.3rem);letter-spacing:-.04em;line-height:1.08;text-align:center}h2.big::before{content:attr(data-n);display:block;font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:12px}h2.big+.short{text-align:center;margin-bottom:44px}
+.hero h1.long{font-size:clamp(3.4rem,9vw,5.6rem)}nav.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 28px;margin-top:36px}nav.tools b{display:block;margin-top:4px;font-size:1.1rem}.ask{font-family:var(--sans);font-size:.9rem;line-height:1.7;margin-top:28px}.intro{margin-top:44px}
+.short{border:0;padding:0;margin:0 0 26px;font-size:1.36rem;line-height:1.45;color:var(--hi)}.short b{color:var(--glow);font-weight:inherit}
+.cards{font-size:1rem;line-height:1.55;gap:16px;margin:28px 0}.card{border:0;border-radius:16px;padding:20px}.card small{font-size:.85rem}
+.plain{gap:32px}.plain .card{background:none;padding:0}
+.scene{grid-template-columns:repeat(4,1fr);gap:20px}.scene .card p{font-size:.95rem;color:var(--mut);margin-top:2px}.scene svg{margin-bottom:10px}
+.say{gap:0}.say .card{background:none;border-radius:0;padding:4px 24px;border-left:1px solid var(--line)}.say .card:first-child{border:0;padding-left:0}.say .card>b{display:block;font:italic 1.4rem/1.25 var(--read);color:var(--hi);margin-bottom:10px}.say .card p{color:var(--mut)}
+.quote{position:relative;margin:24px 0 40px;font-size:1.6rem;line-height:1.42;color:var(--hi)}.quote::before{content:"";position:absolute;z-index:-1;inset:-60px -140px;background:radial-gradient(50% 50% at 40% 50%,var(--glow),transparent);opacity:.13}.quote b{color:var(--glow);font-weight:inherit}.quote p{margin:0 0 .75em}
+.try{border:0;border-radius:20px;padding:26px;margin:36px 0;background:linear-gradient(160deg,var(--try1),var(--try2));font-size:1rem}
+#dot,#gr{max-width:560px;margin:auto}
+.eq{background:none;border:0;border-radius:0;padding:6px 0;margin:22px 0;font-size:1.3rem;letter-spacing:-.01em}.sym{font-size:.95rem}
+.ex,.math,pre,.more{border:0;border-radius:14px}.ex{font-size:.95em;padding:16px 20px}.more{background:var(--card);padding:14px 20px}
+table{font-size:.95rem;margin:24px 0}th{color:var(--mut);font-weight:500}td,th{padding:12px 14px 12px 0}
+.bars{font-size:1rem}.bars i{height:14px;border-radius:99px}.bx{rx:12px}
+button{border-radius:99px;padding:8px 18px;background:var(--code)}button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 15%,transparent)}
+#toc{display:none;right:20px;bottom:78px;width:min(360px,calc(100vw - 32px));max-height:70vh;padding:18px 12px;background:var(--pop);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px #0005}#toc.open{display:block}#toc a[aria-current]{color:var(--glow);border-color:var(--glow)}
+#tocb{background:var(--pop);color:var(--fg);border:1px solid var(--line);box-shadow:0 6px 24px #0003}
+#bar{position:fixed;z-index:7;top:0;left:0;width:100%;height:3px;background:var(--glow);transform-origin:0 0;transform:scaleX(0)}@supports(animation-timeline:scroll()){#bar{animation:bar linear;animation-timeline:scroll()}}@keyframes bar{to{transform:scaleX(1)}}
+@media(min-width:1000px){.scene,.say,.try,.cards.three{margin-left:-70px;margin-right:-70px}}
+@media(max-width:999px){.hero,.back,nav.cards{margin-left:0;margin-right:0}.hero{grid-template-columns:1fr 260px}.quote::before{inset:-60px -20px}}
+@media(max-width:640px){body{font-size:18.5px}main{padding:0 20px 100px}.hero{grid-template-columns:1fr;min-height:0;padding-top:8px;gap:8px}.hero .art{order:-1;max-width:230px;margin:0 auto}.hero h1{font-size:min(4.6rem,18vw)}.hero h1.long{font-size:min(3.6rem,15vw)}nav.tools{grid-template-columns:1fr 1fr!important}h2.big{margin-top:110px;padding-top:48px}.hero .lead{font-size:1.25rem}nav.cards{gap:14px 32px;margin-top:20px}h2{font-size:1.5rem;margin-top:68px}.part{margin-top:110px;padding-top:48px}.short{font-size:1.2rem}.quote{font-size:1.32rem}.scene{grid-template-columns:1fr 1fr;gap:28px 20px}.say .card,.say .card:first-child{border:0;border-top:1px solid var(--line);padding:18px 0}.try{padding:18px;margin:28px -8px}.try button{padding:8px 13px}.try label{grid-template-columns:104px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.hero .q{animation:none;opacity:0}.hero .g{animation:none;opacity:1}}
+@media print{#bar,.hero::before,#stars{display:none}}
+</style>
+<script>
+/* Use the visitor's own black hole colour from the home page */
+(()=>{let id;try{id=localStorage.getItem('singularity')}catch(e){}if(!/^[0-9A-F]{4}$/.test(id||''))return;const n=parseInt(id,16)*7919+13+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;const c=[[255,150,80],[255,122,140],[196,146,255],[112,184,255],[92,222,196],[255,206,104]][Math.floor(((t^t>>>14)>>>0)/4294967296*6)];const s=document.documentElement.style;s.setProperty('--gd',`rgb(${c.map(v=>v+(255-v)*.25|0)})`);s.setProperty('--gl',`rgb(${c.map(v=>v*.5|0)})`)})();
+</script></head><body><div id="bar"></div><button id="tocb" aria-expanded="false" aria-controls="toc">☰ Contents</button><nav id="toc" aria-label="Contents"><b>Contents</b></nav><main><p class="mut back"><a href="../../index.html">← Alfin Johnson</a></p>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="sc" viewBox="0 0 120 120"><rect width="120" height="120" fill="#a9d3ee"/><circle cx="24" cy="24" r="11" fill="#f5c542"/><path d="M0 82Q40 62 120 80V120H0Z" fill="#7fb069"/><rect x="64" y="56" width="40" height="36" fill="#e8dcc4"/><path d="M58 58 84 34 110 58Z" fill="#b5523b"/><rect x="78" y="72" width="11" height="20" fill="#6b4a35"/><rect x="22" y="66" width="6" height="24" fill="#6b4a35"/><circle cx="25" cy="58" r="13" fill="#4f8a4b"/><path d="M30 0V120M60 0V120M90 0V120M0 30H120M0 60H120M0 90H120" stroke="#fff" stroke-opacity=".65"/></symbol>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--mut)"/></marker></defs></svg>
+<header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div><h1>StepJEPA<small>My Notes</small></h1><p class="lead">How a model can think in numbers, not words.</p><p class="mut">Last updated: <time datetime="2026-12-17">December 17, 2026</time></p></div><svg class="art" viewBox="0 0 300 300" role="img" aria-label="Two small worlds joined by a path to a third one that is hidden. The model guesses the hidden one."><defs><radialGradient id="hg"><stop offset="0" stop-color="var(--glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient></defs><circle cx="226" cy="84" r="140" fill="url(#hg)" opacity=".6"/><g stroke="var(--net)" opacity=".13"><path d="M0 0V300M0 0H300"/><path d="M60 0V300M0 60H300"/><path d="M120 0V300M0 120H300"/><path d="M180 0V300M0 180H300"/><path d="M240 0V300M0 240H300"/><path d="M300 0V300M0 300H300"/></g><path d="M48 248Q66 170 120 158T226 84" fill="none" stroke="var(--glow)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/><g opacity="0.8"><g fill="none" stroke="var(--glow)" transform="rotate(-18 48 248)"><path d="M24.2 248A23.8 6.4 0 0 1 71.8 248" stroke-width="1.1" opacity="0.85"/><path d="M21.6 248A26.4 7.1 0 0 1 74.3 248" stroke-width="1.6" opacity="0.73"/><path d="M19.1 248A28.9 7.8 0 0 1 76.9 248" stroke-width="2.1" opacity="0.61"/><path d="M16.5 248A31.5 8.5 0 0 1 79.5 248" stroke-width="1.1" opacity="0.49"/><path d="M14.0 248A34.0 9.2 0 0 1 82.0 248" stroke-width="1.6" opacity="0.37"/></g><circle cx="48" cy="248" r="17" fill="#000" stroke="var(--glow)" stroke-width="2.5"/><g fill="none" stroke="var(--glow)" transform="rotate(-18 48 248)"><path d="M24.2 248A23.8 6.4 0 0 0 71.8 248" stroke-width="1.1" opacity="0.85"/><path d="M21.6 248A26.4 7.1 0 0 0 74.3 248" stroke-width="1.6" opacity="0.73"/><path d="M19.1 248A28.9 7.8 0 0 0 76.9 248" stroke-width="2.1" opacity="0.61"/><path d="M16.5 248A31.5 8.5 0 0 0 79.5 248" stroke-width="1.1" opacity="0.49"/><path d="M14.0 248A34.0 9.2 0 0 0 82.0 248" stroke-width="1.6" opacity="0.37"/></g></g><g opacity="1"><g fill="none" stroke="var(--glow)" transform="rotate(-18 122 158)"><path d="M87.0 158A35.0 9.5 0 0 1 157.0 158" stroke-width="1.1" opacity="0.85"/><path d="M83.2 158A38.8 10.5 0 0 1 160.8 158" stroke-width="1.6" opacity="0.73"/><path d="M79.5 158A42.5 11.5 0 0 1 164.5 158" stroke-width="2.1" opacity="0.61"/><path d="M75.8 158A46.2 12.5 0 0 1 168.2 158" stroke-width="1.1" opacity="0.49"/><path d="M72.0 158A50.0 13.5 0 0 1 172.0 158" stroke-width="1.6" opacity="0.37"/></g><circle cx="122" cy="158" r="25" fill="#000" stroke="var(--glow)" stroke-width="2.5"/><g fill="none" stroke="var(--glow)" transform="rotate(-18 122 158)"><path d="M87.0 158A35.0 9.5 0 0 0 157.0 158" stroke-width="1.1" opacity="0.85"/><path d="M83.2 158A38.8 10.5 0 0 0 160.8 158" stroke-width="1.6" opacity="0.73"/><path d="M79.5 158A42.5 11.5 0 0 0 164.5 158" stroke-width="2.1" opacity="0.61"/><path d="M75.8 158A46.2 12.5 0 0 0 168.2 158" stroke-width="1.1" opacity="0.49"/><path d="M72.0 158A50.0 13.5 0 0 0 172.0 158" stroke-width="1.6" opacity="0.37"/></g></g><rect x="166" y="24" width="120" height="120" rx="8" fill="var(--patch)" stroke="var(--glow)" stroke-width="2"/><text class="q" x="226" y="104" text-anchor="middle" style="font:700 60px system-ui;fill:var(--glow)">?</text><g class="g"><g opacity="1"><g fill="none" stroke="var(--glow)" transform="rotate(-18 226 84)"><path d="M186.8 84A39.2 10.6 0 0 1 265.2 84" stroke-width="1.1" opacity="0.85"/><path d="M182.6 84A43.4 11.7 0 0 1 269.4 84" stroke-width="1.6" opacity="0.73"/><path d="M178.4 84A47.6 12.9 0 0 1 273.6 84" stroke-width="2.1" opacity="0.61"/><path d="M174.2 84A51.8 14.0 0 0 1 277.8 84" stroke-width="1.1" opacity="0.49"/><path d="M170.0 84A56.0 15.1 0 0 1 282.0 84" stroke-width="1.6" opacity="0.37"/></g><circle cx="226" cy="84" r="28" fill="#000" stroke="var(--glow)" stroke-width="2.5"/><g fill="none" stroke="var(--glow)" transform="rotate(-18 226 84)"><path d="M186.8 84A39.2 10.6 0 0 0 265.2 84" stroke-width="1.1" opacity="0.85"/><path d="M182.6 84A43.4 11.7 0 0 0 269.4 84" stroke-width="1.6" opacity="0.73"/><path d="M178.4 84A47.6 12.9 0 0 0 273.6 84" stroke-width="2.1" opacity="0.61"/><path d="M174.2 84A51.8 14.0 0 0 0 277.8 84" stroke-width="1.1" opacity="0.49"/><path d="M170.0 84A56.0 15.1 0 0 0 282.0 84" stroke-width="1.6" opacity="0.37"/></g></g></g></svg></header>
+<nav class="cards" aria-label="Parts"><a class="card" href="#p1"><small>Part 1</small><b>The idea</b></a><a class="card" href="#p2"><small>Part 2</small><b>How it thinks</b></a><a class="card" href="#p3"><small>Part 3</small><b>How it learns</b></a><a class="card" href="#p4"><small>Part 4</small><b>The formulas</b></a><a class="card" href="#p5"><small>Part 5</small><b>Make it better</b></a><a class="card" href="#p6"><small>Part 6</small><b>Questions I asked</b></a></nav>
+<p class="intro">This page explains the <a href="https://arxiv.org/abs/2611.40377">StepJEPA paper</a> in my own words, with small numbers and pictures.</p>
+<p class="say"><b>I am rebuilding this model myself.</b> Follow along in <a href="stepjepa-replication.html">Rebuilding StepJEPA: My Notes</a>.</p>
+<p><b>How to read it:</b> go through Parts 1 to 3 in order. One example, Tom's pens, comes back all the way through. The questions I had along the way are in Part 6, so they don't get in the way.</p>
+<p class="mut">New to JEPA? Start with <a href="how-jepa-works.html">JEPA: My Notes</a>. The paper is a <b>preprint</b> (version 3), so it has not been peer reviewed. The <a href="https://github.com/afz225/stepjepa">official code</a> was not out on December 16, 2026. Results are from the paper. Small examples are made up.</p>
+
+<div class="part" id="p1"><small>Part 1</small>The idea</div>
+<p class="mut">What StepJEPA is, and if it works.</p>
+
+<h2 id="s1">1. Thinking without words</h2>
+<p class="short">StepJEPA turns <b>one whole step into one thought</b>, made of numbers.</p>
+<p>Many language models think by writing out their steps. This is called <b>chain of thought</b>. Every word takes time.</p>
+<div class="scroll wide lg"><svg viewBox="0 0 680 170" role="img" aria-label="Written thinking uses many words. StepJEPA uses two thoughts."><text x="0" y="18" style="font-size:15px">Writing it out</text><g id="wd"></g><text x="0" y="104" style="font-size:15px">StepJEPA</text><rect x="0" y="114" width="90" height="38" rx="19" fill="var(--a)" opacity=".8"/><rect x="104" y="114" width="90" height="38" rx="19" fill="var(--a)" opacity=".8"/><text x="45" y="138" text-anchor="middle" style="fill:#fff;font-size:14px">thought 1</text><text x="149" y="138" text-anchor="middle" style="fill:#fff;font-size:14px">thought 2</text></svg></div><div class="ph"><p class="mut" style="margin-bottom:4px">Writing it out</p><p class="wds"><span>There</span><span>are</span><span>3</span><span>boxes</span><span>.</span><span>Each</span><span>has</span><span>4</span><span>pens</span><span>.</span><span>So</span><span>3</span><span>×</span><span>4</span><span>=</span><span>12</span> … and more</p><p class="mut" style="margin-bottom:4px">StepJEPA</p><p class="wds"><b>thought 1</b><b>thought 2</b></p></div>
+<h3 id="try-one-question">Try one question</h3>
+<div class="try"><b>Tom has 3 boxes with 4 pens each. He gives away 5. How many are left?</b><div id="ch"></div><button id="sb">Back</button><button id="sn">Next</button><label style="display:flex;gap:8px;width:auto"><input id="sv" type="checkbox" style="width:auto">Show the thoughts as words</label><div class="out" id="sd" aria-live="polite" style="min-height:4em;font-size:1.05rem"></div><p class="mut">These numbers are made up. Real thoughts are much longer lists.</p></div>
+
+<h2 id="one-model-four-jobs">2. One model, four jobs</h2>
+<p class="short">One transformer does everything. Each job is its own trip through <b>all</b> the layers.</p>
+<div class="cards"><div class="card"><b>Encode</b><p>words → thought</p></div><div class="card"><b>Predict</b><p>question + past thoughts → next thought</p></div><div class="card"><b>Decode</b><p>thought → words</p></div><div class="card"><b>Answer</b><p>question + all thoughts → final answer</p></div></div>
+<div class="try"><b>What it looks like inside</b>
+<div id="jobb" role="group" aria-label="Pick a job"><button data-k="encode" aria-pressed="false">Encode</button><button data-k="predict" aria-pressed="false">Predict</button><button data-k="decode" aria-pressed="false">Decode</button><button data-k="answer" aria-pressed="false">Answer</button></div>
+<svg id="jobs4" viewBox="0 0 340 464" style="max-width:460px;margin:18px auto" role="img" aria-label="Words enter through word embeddings, and thoughts enter through a small layer called W in. Both go up into one stack of 8 layers, each with attention and feed-forward. There are three exits: squeeze makes a real thought, W out makes a guessed thought and the done number, and word output makes words."><g data-j="encode predict decode answer"><rect class="bx" x="8" y="6" width="156" height="50" rx="9"/><text x="86.0" y="28.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">words</text><text x="86.0" y="46.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">word embedding</text><path class="ar" d="M86 58V80"/></g><g data-j="predict decode answer"><rect class="bx" x="176" y="6" width="156" height="50" rx="9" style="stroke:var(--b);stroke-dasharray:5 4"/><text x="254.0" y="28.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">thoughts</text><text x="254.0" y="46.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">W<tspan dy="3" style="font-size:9px">in</tspan></text><path class="ar" d="M254 58V80"/></g><rect class="bx" x="8" y="86" width="324" height="226" rx="12" style="stroke:var(--a);stroke-width:3"/><text x="170" y="108" text-anchor="middle" style="font-size:14px;fill:var(--fg);font-weight:600">one transformer, one set of weights</text><rect x="20" y="118" width="300" height="72" rx="8" style="fill:var(--bg);stroke:var(--line)"/><text x="170" y="137" text-anchor="middle" style="font-size:13px;fill:var(--mut)">layer 1</text><rect class="bx" x="30" y="146" width="135" height="36" rx="9"/><text x="97.5" y="169.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">attention</text><rect class="bx" x="175" y="146" width="135" height="36" rx="9"/><text x="242.5" y="169.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">feed-forward</text><text x="170" y="212" text-anchor="middle" style="font-size:13px;fill:var(--mut)">layers 2 to 7, built the same way</text><rect x="20" y="228" width="300" height="72" rx="8" style="fill:var(--bg);stroke:var(--line)"/><text x="170" y="247" text-anchor="middle" style="font-size:13px;fill:var(--mut)">layer 8</text><rect class="bx" x="30" y="256" width="135" height="36" rx="9"/><text x="97.5" y="279.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">attention</text><rect class="bx" x="175" y="256" width="135" height="36" rx="9"/><text x="242.5" y="279.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">feed-forward</text><g data-j="encode"><path class="ar" d="M60 314V338"/><rect class="bx" x="8" y="344" width="104" height="40" rx="9" style="stroke:var(--b);stroke-dasharray:5 4"/><text x="60.0" y="369.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">squeeze</text><path class="ar" d="M60 386V408"/><text x="60" y="428" text-anchor="middle" style="font-size:13.5px;fill:var(--fg)">real thought</text></g><g data-j="predict"><path class="ar" d="M170 314V338"/><rect class="bx" x="118" y="344" width="104" height="40" rx="9" style="stroke:var(--b);stroke-dasharray:5 4"/><text x="170.0" y="369.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">W<tspan dy="3" style="font-size:10px">out</tspan></text><path class="ar" d="M170 386V408"/><text x="170" y="428" text-anchor="middle" style="font-size:13.5px;fill:var(--fg)">guessed thought</text><text x="170" y="447" text-anchor="middle" style="font-size:13px;fill:var(--mut)">+ done?</text></g><g data-j="decode answer"><path class="ar" d="M280 314V338"/><rect class="bx" x="228" y="344" width="104" height="40" rx="9"/><text x="280.0" y="369.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">word output</text><path class="ar" d="M280 386V408"/><text x="280" y="428" text-anchor="middle" style="font-size:13.5px;fill:var(--fg)">words</text></g></svg>
+<p class="out" id="jobo" aria-live="polite">Pick a job to see its path. Every job uses the same layers in the middle.</p></div>
+<p>Only two things change: <b>what goes in</b>, and <b>which exit is used</b>. The layers are shared, so learning one job also changes the others.</p>
+<p><b>Why can one model do this?</b> Inside a transformer, everything is a list of numbers. W<sub>in</sub> makes a thought the same size as a word, so the layers can work on both.</p>
+<p class="mut">This is the small 19M model: 8 layers, 6 attention heads, and 384 numbers per item. The dashed parts are new, and add less than 1%. Small learned tags mark what each item is. <a href="https://arxiv.org/abs/2611.40377">Paper</a>, Section 2.1 and Table 15.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-layer">What is inside one layer?</a> · <a href="#q-modern">Does it use RoPE, KV cache and other modern parts?</a></p>
+
+<h2 id="is-it-good">3. Is it good?</h2>
+<p class="short">It wins some tests and loses others.</p>
+<div class="bars"><p><b>✓ Better: long number puzzles</b> 8 steps, trained on 3 to 6</p><div><span>StepJEPA</span><i style="width:80.5%"></i><em>80.5%</em></div><div><span>Writing it out</span><i class=g style="width:55.5%"></i><em>55.5%</em></div><p><b>✓ Better: logic puzzles</b> small model, trained from zero</p><div><span>StepJEPA</span><i style="width:98.6%"></i><em>98.6%</em></div><div><span>Writing it out</span><i class=g style="width:49.3%"></i><em>49.3%</em></div><p><b>✗ Worse: school math</b> GSM8K</p><div><span>StepJEPA</span><i style="width:46.7%"></i><em>46.7%</em></div><div><span>Writing it out</span><i class=g style="width:62.0%"></i><em>62.0%</em></div></div>
+<p>In the logic puzzles, guessing already gives 50%. So writing it out learned nothing there.</p>
+<p><b>Is it faster?</b> Yes. On school math with a 124M model, it was <b>2.9 times faster</b> than writing, but scored a little lower (45.4% and 48.5%).</p>
+<p class="mut">Number puzzles and school math use a 1B model. Logic puzzles use a 19M model. <a href="https://arxiv.org/abs/2611.40377">Paper</a>, Tables 1, 2 and 3.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-longer">Can it think for longer than it practiced?</a></p>
+
+<div class="part" id="p2"><small>Part 2</small>How it thinks</div>
+<p class="mut">Follow Tom's pens: from words, to thoughts, to the answer.</p>
+
+<h2 id="s3">4. Turn a step into a thought</h2>
+<p class="short">All the words of a step are squeezed into <b>2 lists of numbers</b>. That is one thought.</p>
+<div class="scroll wide lg"><svg data-m="0 28 314 70&gt;350 28 325 95" viewBox="0 0 680 130" role="img" aria-label="A step in words goes through the transformer and is squeezed into two lists of numbers">
+<rect class="bx" x="5" y="35" width="130" height="56" rx="9"/><text class="bt" x="70" y="69">3 × 4 = 12</text><path class="ar" d="M140 63H172"/><rect class="bx" x="180" y="35" width="130" height="56" rx="9"/><text class="bt" x="245" y="69">Transformer</text><path class="ar" d="M315 63H347"/><rect class="bx" x="355" y="35" width="130" height="56" rx="9"/><text class="bt" x="420" y="60">Squeeze</text><text x="420" y="79" text-anchor="middle">keep what matters</text><path class="ar" d="M490 63H522"/><rect x="530" y="33" width="140" height="26" rx="6" fill="var(--a)" opacity=".85"/><rect x="530" y="67" width="140" height="26" rx="6" fill="var(--a)" opacity=".55"/><text x="600" y="51" text-anchor="middle" style="fill:#fff">list 1</text><text x="600" y="85" text-anchor="middle" style="fill:#fff">list 2</text><text x="600" y="116" text-anchor="middle">one thought</text></svg></div>
+<ol><li>The words go through the transformer.</li><li>Two learned "questions" pick out what matters. Each one makes a list.</li><li>The lists are scaled to a steady size (<b>LayerNorm</b>).</li></ol>
+<div class="ex"><b>Example.</b> One question gives each word a share. The shares add up to 1.<br>
+"4" = [2, 0] gets 0.3. "=" = [0, 0] gets 0.1. "12" = [0, 4] gets 0.6.<br>
+list 1 = 0.3 × [2, 0] + 0.1 × [0, 0] + 0.6 × [0, 4] = <b>[0.6, 2.4]</b></div>
+<p>Short steps and long steps both get 2 lists, so a <b>long step can lose details</b>. <a href="#s12">More lists</a> can help.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-empty">Can one of the 2 lists be empty?</a></p>
+
+<h2 id="s4">5. Guess the next thought</h2>
+<p class="short">It drafts a thought, looks again, and keeps it. Then it makes the next one, until it is done.</p>
+<div class="scroll wide lg"><svg data-m="0 18 173 115&gt;235 38 445 142" viewBox="0 0 680 200" role="img" aria-label="Question and past thoughts go into the transformer, which drafts a thought, improves it once, then keeps it">
+<rect class="bx" x="5" y="25" width="165" height="46" rx="9"/><text class="bt" x="88" y="54">question</text><rect class="bx" x="5" y="80" width="165" height="46" rx="9"/><text class="bt" x="88" y="109">past thoughts</text><path class="ar" d="M175 48 232 68"/><path class="ar" d="M175 103 232 84"/><rect class="bx" x="240" y="45" width="140" height="60" rx="9" style="stroke:var(--a);stroke-width:3"/><text class="bt" x="310" y="81">Transformer</text><path class="ar" d="M385 75H432"/><rect class="bx" x="440" y="45" width="100" height="60" rx="9"/><text class="bt" x="490" y="81">draft</text><path class="ar" d="M545 75H582"/><rect x="590" y="50" width="85" height="50" rx="25" fill="var(--a)" opacity=".85"/><text x="632" y="80" text-anchor="middle" style="fill:#fff;font-size:14px">thought</text><path class="ar" d="M490 110V150H310V112" style="stroke:var(--b)"/><text x="400" y="172" text-anchor="middle" style="fill:var(--b);font-size:15px">look again and improve</text></svg></div>
+<p>There are <b>two loops</b>:</p>
+<ul><li><b>Small loop:</b> improve the <b>same</b> thought. Usually 2 passes.</li><li><b>Big loop:</b> add a <b>new</b> thought. As many as the question needs.</li></ul>
+<p>After each thought, it gives a "done" number from 0 to 1. Above 0.5, it stops. There is also a limit, in case it never feels done.</p>
+<div class="scroll"><table><tr><th>Tom's pens</th><th>Passes</th><th>Done?</th><th>What next</th></tr>
+<tr><td>thought 1 (3 × 4 = 12)</td><td>draft, improve</td><td>0.1</td><td>go on</td></tr>
+<tr><td>thought 2 (12 − 5 = 7)</td><td>draft, improve</td><td>0.9</td><td>stop, and write the answer</td></tr></table></div>
+<p class="ask"><b>I also asked:</b> <a href="#q-fix">Can it go back and fix a thought?</a> · <a href="#q-diffusion">Is this like a diffusion model?</a></p>
+
+<h2 id="s5">6. Who can see what</h2>
+<p class="short">The model can <b>only look back</b>, never ahead. This is called a <b>causal mask</b>.</p>
+<p>Blue means "can see".</p>
+<svg id="at" viewBox="0 0 560 235" role="img" aria-label="Table of what each part can see: each part sees itself and what came before it" style="max-width:560px"></svg>
+<h3 id="each-job">What does each job see?</h3>
+<svg id="jobs" viewBox="0 0 560 235" role="img" aria-label="Encode sees one step in words. Predict sees the question and past thoughts. Decode sees one thought. Answer sees the question and all thoughts." style="max-width:560px"><text x="183" y="20" text-anchor="middle" style="font-size:14px;fill:var(--mut)">Question</text><text x="321" y="20" text-anchor="middle" style="font-size:14px;fill:var(--mut)">Thoughts</text><text x="459" y="20" text-anchor="middle" style="font-size:14px;fill:var(--mut)">Step in words</text><text x="104" y="58" text-anchor="end" style="font-size:14px;fill:var(--fg)">Encode</text><rect x="117" y="32" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/><rect x="255" y="32" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/><rect x="393" y="32" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="459" y="58" text-anchor="middle" style="font-size:14px;fill:#fff">one step</text><text x="104" y="106" text-anchor="end" style="font-size:14px;fill:var(--fg)">Predict</text><rect x="117" y="80" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="183" y="106" text-anchor="middle" style="font-size:14px;fill:#fff">yes</text><rect x="255" y="80" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="321" y="106" text-anchor="middle" style="font-size:14px;fill:#fff">past ones</text><rect x="393" y="80" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/><text x="104" y="154" text-anchor="end" style="font-size:14px;fill:var(--fg)">Decode</text><rect x="117" y="128" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/><rect x="255" y="128" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="321" y="154" text-anchor="middle" style="font-size:14px;fill:#fff">one</text><rect x="393" y="128" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/><text x="104" y="202" text-anchor="end" style="font-size:14px;fill:var(--fg)">Answer</text><rect x="117" y="176" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="183" y="202" text-anchor="middle" style="font-size:14px;fill:#fff">yes</text><rect x="255" y="176" width="132" height="42" rx="5" fill="var(--a)" opacity="0.85"/><text x="321" y="202" text-anchor="middle" style="font-size:14px;fill:#fff">all</text><rect x="393" y="176" width="132" height="42" rx="5" fill="var(--line)" opacity="0.6"/></svg>
+<p>Decode and Answer also see the words they have written so far.</p>
+
+<div class="part" id="p3"><small>Part 3</small>How it learns</div>
+<p class="mut">The same four moves as any JEPA: hide, guess, compare, learn. The hidden thing is the next thought.</p>
+
+<h2 id="s2">7. The training data</h2>
+<p class="short">Each example has a question, its steps and the answer. The steps must already be split up.</p>
+<div class="cards three"><div class="card"><small>Question</small><p>Tom has 3 boxes with 4 pens each. He gives away 5. How many are left?</p></div><div class="card"><small>Steps</small><p>1. &nbsp;3 × 4 = 12<br>2. &nbsp;12 − 5 = 7</p></div><div class="card"><small>Answer</small><p>7</p></div></div>
+<p class="ask"><b>I also asked:</b> <a href="#q-data">Which datasets does the paper use?</a></p>
+
+<h2 id="whole-picture">8. The whole picture</h2>
+<p class="short">Guess the next thought, then compare it with the real one.</p>
+<div class="scroll wide lg"><svg viewBox="0 0 680 274" role="img" aria-label="The question and past thoughts go into the transformer, which predicts a guessed thought. The real step goes into the same transformer, which encodes it into the real thought. The JEPA score compares them, and learning is blocked on the real side. SIGReg checks that thoughts are spread out. The guess is also decoded into words, for the read-back score, and used to write the answer, for the answer score."><rect class="bx" x="5" y="14" width="124" height="52" rx="9"/><text x="67.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">question</text><text x="67.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">+ past thoughts</text><path class="ar" d="M131 40H156"/><rect class="bx" x="161" y="14" width="112" height="52" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="217.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="217.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">predicts</text><path class="ar" d="M275 40H300"/><rect class="bx" x="305" y="14" width="96" height="52" rx="9"/><text x="353.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">guess</text><text x="353.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><rect class="bx" x="5" y="214" width="124" height="52" rx="9"/><text x="67.0" y="237.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">real step</text><text x="67.0" y="255.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">in words</text><path class="ar" d="M131 240H156"/><rect class="bx" x="161" y="214" width="112" height="52" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="217.0" y="237.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="217.0" y="255.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">encodes</text><path class="ar" d="M275 240H300"/><rect class="bx" x="305" y="214" width="96" height="52" rx="9"/><text x="353.0" y="237.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">real</text><text x="353.0" y="255.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><path class="ar" d="M353 68V109"/><rect class="bx" x="290" y="114" width="126" height="52" rx="9"/><text x="353.0" y="137.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">JEPA score</text><text x="353.0" y="155.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">are they close?</text><path d="M353 212V204" stroke="var(--mut)" stroke-width="2"/><text x="353" y="199" text-anchor="middle" style="font-size:18px;fill:var(--mut)">🚫</text><path class="ar" d="M353 182V171"/><path class="ar" d="M403 34H428"/><rect class="bx" x="433" y="8" width="104" height="48" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="485.0" y="29.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="485.0" y="47.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">decodes</text><path class="ar" d="M539 32H556"/><rect class="bx" x="561" y="8" width="114" height="48" rx="9"/><text x="618.0" y="29.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">read-back</text><text x="618.0" y="47.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">score</text><path class="ar" d="M403 50 428 84"/><rect class="bx" x="433" y="70" width="104" height="48" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="485.0" y="91.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="485.0" y="109.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">answers</text><path class="ar" d="M539 94H556"/><rect class="bx" x="561" y="70" width="114" height="48" rx="9"/><text x="618.0" y="91.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">answer</text><text x="618.0" y="109.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">score</text><path class="ar" d="M403 240H556"/><rect class="bx" x="561" y="214" width="114" height="52" rx="9"/><text x="618.0" y="237.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">SIGReg score</text><text x="618.0" y="255.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">spread out?</text></svg></div><div class="ph"><svg viewBox="0 0 340 458" role="img" aria-label="The question and past thoughts go into the transformer, which predicts a guessed thought. The real step goes into the same transformer, which encodes it into the real thought. The JEPA score compares them, and learning is blocked on the real side. SIGReg checks that thoughts are spread out. The guess is also decoded into words, for the read-back score, and used to write the answer, for the answer score."><rect class="bx" x="8" y="6" width="156" height="50" rx="9"/><text x="86.0" y="28.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">question</text><text x="86.0" y="46.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">+ past thoughts</text><rect class="bx" x="176" y="6" width="156" height="50" rx="9"/><text x="254.0" y="28.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">real step</text><text x="254.0" y="46.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">in words</text><path class="ar" d="M86 58V79"/><path class="ar" d="M254 58V79"/><rect class="bx" x="8" y="84" width="156" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="86.0" y="106.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="86.0" y="124.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">predicts</text><rect class="bx" x="176" y="84" width="156" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="254.0" y="106.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="254.0" y="124.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">encodes</text><path class="ar" d="M86 136V157"/><path class="ar" d="M254 136V157"/><rect class="bx" x="8" y="162" width="156" height="50" rx="9"/><text x="86.0" y="184.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">guess</text><text x="86.0" y="202.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><rect class="bx" x="176" y="162" width="156" height="50" rx="9"/><text x="254.0" y="184.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">real</text><text x="254.0" y="202.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><path class="ar" d="M110 214V245"/><path d="M222 214 206 224" stroke="var(--mut)" stroke-width="2"/><text x="196" y="238" text-anchor="middle" style="font-size:18px;fill:var(--mut)">🚫</text><path class="ar" d="M184 236 158 247"/><rect class="bx" x="40" y="250" width="124" height="50" rx="9"/><text x="102.0" y="272.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">JEPA score</text><text x="102.0" y="290.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">are they close?</text><path class="ar" d="M280 214V245"/><rect class="bx" x="208" y="250" width="124" height="50" rx="9"/><text x="270.0" y="272.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">SIGReg score</text><text x="270.0" y="290.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">spread out?</text><path d="M16 214V341" stroke="var(--mut)" stroke-width="2"/><path d="M16 340V425" stroke="var(--mut)" stroke-width="2"/><path class="ar" d="M16 355H35"/><path class="ar" d="M16 425H35"/><rect class="bx" x="40" y="330" width="124" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="102.0" y="352.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="102.0" y="370.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">decodes</text><path class="ar" d="M166 355H203"/><rect class="bx" x="208" y="330" width="124" height="50" rx="9"/><text x="270.0" y="352.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">read-back</text><text x="270.0" y="370.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">score</text><rect class="bx" x="40" y="400" width="124" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="102.0" y="422.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="102.0" y="440.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">answers</text><path class="ar" d="M166 425H203"/><rect class="bx" x="208" y="400" width="124" height="50" rx="9"/><text x="270.0" y="422.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">answer</text><text x="270.0" y="440.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">score</text></svg></div>
+<p>Every blue box is <b>the same transformer</b>, and the scores update it.</p>
+<p>The 🚫 is <a href="how-jepa-works.html#w-block">the block</a>. The guess moves toward the real thought, but the real thought is never pulled toward the guess.</p>
+<p class="mut">The picture leaves out three things. SIGReg also checks the guesses, the real thoughts are read back too, and there is a "done" score.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-teacher">Where is the slow teacher?</a></p>
+
+<h2 id="s6">9. Practice with its own guesses</h2>
+<p class="short">In real use, it only has its own thoughts. So it must practice with them too.</p>
+<div class="scroll wide lg"><svg data-m="0 0 310 78|0 100 480 78" viewBox="0 0 680 190" role="img" aria-label="Easy practice uses the real previous thought. Real practice uses the model's own previous guess.">
+<text x="0" y="18" style="font-size:15px">Easy: the past thought is real</text><rect x="0" y="28" width="120" height="42" rx="21" fill="var(--mut)"/><text x="60" y="54" text-anchor="middle" style="fill:var(--bg);font-size:14px">real 1</text><path class="ar" d="M126 49H170"/><rect x="178" y="28" width="120" height="42" rx="21" fill="var(--a)" opacity=".85"/><text x="238" y="54" text-anchor="middle" style="fill:#fff;font-size:14px">guess 2</text>
+<text x="0" y="118" style="font-size:15px">Hard: the past thought is its own guess</text><rect x="0" y="128" width="120" height="42" rx="21" fill="var(--a)" opacity=".85"/><text x="60" y="154" text-anchor="middle" style="fill:#fff;font-size:14px">guess 1</text><path class="ar" d="M126 149H170"/><rect x="178" y="128" width="120" height="42" rx="21" fill="var(--a)" opacity=".85"/><text x="238" y="154" text-anchor="middle" style="fill:#fff;font-size:14px">guess 2</text><path class="ar" d="M304 149H348"/><rect x="356" y="128" width="120" height="42" rx="21" fill="var(--a)" opacity=".85"/><text x="416" y="154" text-anchor="middle" style="fill:#fff;font-size:14px">guess 3</text></svg></div>
+<p>The hard kind is called a <b>rollout</b>. StepJEPA trains with both.</p>
+<div class="ex"><b>Why it matters.</b> Thought 1 should mean 12, but it comes out as 13.<br>
+Thought 2 uses it: 13 − 5 = 8. The answer is now wrong. It should be 7.<br>
+In training, the target for thought 2 is still <b>7</b>. So the model learns to get back on track.</div>
+<p class="ask"><b>I also asked:</b> <a href="#q-wrong">Do we have to write wrong examples by hand?</a> · <a href="#q-notice">Can we notice when it made a mistake?</a></p>
+
+<h2 id="s7">10. The six scores</h2>
+<p class="short">Each score asks one question. <b>Low is good, high is bad.</b> Added together, they are the loss.</p>
+<div class="scroll"><table><tr><th>Score</th><th>Question it asks</th></tr>
+<tr><td><b>JEPA</b></td><td>Is the guessed thought close to the real one?</td></tr>
+<tr><td><b>SIGReg</b></td><td>Are the thoughts spread out?</td></tr>
+<tr><td><b>Read back (real)</b></td><td>Can the real thought become its words again?</td></tr>
+<tr><td><b>Read back (guess)</b></td><td>Can the guessed thought become the right words?</td></tr>
+<tr><td><b>Done</b></td><td>Did it stop at the right time?</td></tr>
+<tr><td><b>Answer</b></td><td>Is the final answer right?</td></tr></table></div>
+<p class="mut">There is one optional extra: also practice normal written reasoning. It helps pretrained models get going.</p>
+<h3 id="read-back">What does the read-back score do?</h3>
+<p>It turns a thought back into words, and checks them against the real step.</p>
+<div class="scroll wide lg"><svg viewBox="0 0 680 152" role="img" aria-label="The real step, 3 times 4 equals 12, is encoded into a thought. The same transformer decodes the thought back into words. The words are compared with the real step. That gives the read-back score."><rect class="bx" x="5" y="14" width="122" height="52" rx="9"/><text x="66.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">3 × 4 = 12</text><text x="66.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">the real step</text><path class="ar" d="M129 40H154"/><rect class="bx" x="159" y="14" width="104" height="52" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="211.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="211.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">encodes</text><path class="ar" d="M265 40H290"/><rect class="bx" x="295" y="14" width="90" height="52" rx="9"/><text x="340.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">[0.8, 0.2]</text><text x="340.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><path class="ar" d="M387 40H412"/><rect class="bx" x="417" y="14" width="104" height="52" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="469.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="469.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">decodes</text><path class="ar" d="M523 40H548"/><rect class="bx" x="553" y="14" width="122" height="52" rx="9"/><text x="614.0" y="37.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">3 × 4 = 12</text><text x="614.0" y="55.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">words again</text><path class="ar" d="M66 68V122H260"/><path class="ar" d="M614 68V122H420"/><rect class="bx" x="265" y="98" width="150" height="48" rx="9"/><text x="340.0" y="119.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">compare</text><text x="340.0" y="137.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">read-back score</text></svg></div><div class="ph"><svg viewBox="0 0 340 374" role="img" aria-label="The real step, 3 times 4 equals 12, is encoded into a thought. The same transformer decodes the thought back into words. The words are compared with the real step. That gives the read-back score."><rect class="bx" x="15" y="6" width="170" height="50" rx="9"/><text x="100.0" y="28.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">3 × 4 = 12</text><text x="100.0" y="46.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">the real step</text><path class="ar" d="M100 58V79"/><rect class="bx" x="15" y="84" width="170" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="100.0" y="106.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="100.0" y="124.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">encodes</text><path class="ar" d="M100 136V157"/><rect class="bx" x="15" y="162" width="170" height="50" rx="9"/><text x="100.0" y="184.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">[0.8, 0.2]</text><text x="100.0" y="202.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">thought</text><path class="ar" d="M100 214V235"/><rect class="bx" x="15" y="240" width="170" height="50" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="100.0" y="262.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">transformer</text><text x="100.0" y="280.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">decodes</text><path class="ar" d="M100 292V313"/><rect class="bx" x="15" y="318" width="170" height="50" rx="9"/><text x="100.0" y="340.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">3 × 4 = 12</text><text x="100.0" y="358.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">words again</text><path class="ar" d="M187 31H272V157"/><path class="ar" d="M187 343H272V217"/><rect class="bx" x="212" y="162" width="120" height="50" rx="9"/><text x="272.0" y="184.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">compare</text><text x="272.0" y="202.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">read-back score</text></svg></div>
+<p>The decoder can't see the question. So if the right words come back, the meaning must be <b>inside the thought</b>.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-weak">Which job is weak? How can I tell?</a> · <a href="#q-reward">Is there a reward model?</a></p>
+
+<h2 id="if-it-cheats">11. What if the model cheats?</h2>
+<p class="short">It could make every thought the same list, like [1, −1]. JEPA misses this cheat. The other two catch it.</p>
+<div class="cards three"><div class="card"><b>JEPA</b><svg viewBox="0 0 200 116" role="img" aria-label="The guess 1, −1 equals the real thought 1, −1"><text x="42" y="24" text-anchor="middle" style="font-size:13px;fill:var(--mut)">guess</text><text x="158" y="24" text-anchor="middle" style="font-size:13px;fill:var(--mut)">real</text><rect class="bx" x="8" y="34" width="68" height="30" rx="7"/><text x="42.0" y="54" text-anchor="middle" style="font-size:14px;fill:var(--fg)">[1, −1]</text><rect class="bx" x="124" y="34" width="68" height="30" rx="7"/><text x="158.0" y="54" text-anchor="middle" style="font-size:14px;fill:var(--fg)">[1, −1]</text><text x="100" y="57" text-anchor="middle" style="font-size:24px;fill:var(--fg)">=</text><text x="100" y="96" text-anchor="middle" style="font-size:14px;fill:var(--mut)">they match</text></svg><p><b style="color:var(--mut)">Low: it is fooled</b></p></div><div class="card"><b>SIGReg</b><svg viewBox="0 0 200 116" role="img" aria-label="All the dots sit in one spot"><path d="M100 10V106M30 58H170" stroke="var(--line)" stroke-width="2"/><circle cx="100" cy="58" r="6" fill="var(--a)" opacity=".55"/><circle cx="102" cy="56" r="6" fill="var(--a)" opacity=".55"/><circle cx="98" cy="60" r="6" fill="var(--a)" opacity=".55"/><circle cx="102" cy="60" r="6" fill="var(--a)" opacity=".55"/><circle cx="98" cy="57" r="6" fill="var(--a)" opacity=".55"/><text x="112" y="40" text-anchor="start" style="font-size:13px;fill:var(--mut)">all in one spot</text></svg><p><b style="color:var(--b)">High: not spread out</b></p></div><div class="card"><b>Read back</b><svg viewBox="0 0 200 116" role="img" aria-label="One thought, 1, −1, could be either of two steps"><rect class="bx" x="4" y="43" width="58" height="30" rx="7"/><text x="33.0" y="63" text-anchor="middle" style="font-size:14px;fill:var(--fg)">[1, −1]</text><path class="ar" d="M65 52 100 30"/><path class="ar" d="M65 64 100 86"/><text x="151" y="32" text-anchor="middle" style="font-size:14px;fill:var(--fg)">3 × 4 = 12 ?</text><text x="151" y="94" text-anchor="middle" style="font-size:14px;fill:var(--fg)">12 − 5 = 7 ?</text></svg><p><b style="color:var(--b)">High: which step?</b></p></div></div>
+<p><b>How high?</b> In the last picture, the first number should be 3 or 12. The decoder can only give each one 50%:</p>
+<div class="eq">word score = −ln(chance given to the right word) = −ln(0.5) = 0.69</div>
+<p>With two different thoughts, it could give the right word 99%. Then the score is only <b>0.01</b>.</p>
+<h3 id="why-read-back">Do we need both SIGReg and read-back?</h3>
+<p>Yes. Each one misses something:</p>
+<div class="cards"><div class="card"><b>SIGReg</b><p>makes the thoughts <b>different</b>.</p><p class="mut">But random numbers are different too, and they mean nothing.</p></div><div class="card"><b>Read back</b><p>makes the thoughts <b>meaningful</b>.</p><p class="mut">But in the paper, the thoughts still collapsed without SIGReg.</p></div></div>
+
+<h2 id="what-if-we-remove-one">12. What if we remove one part?</h2>
+<p class="short">Usually the score drops. The bars show <b>points lost</b>, so longer means that part matters more.</p>
+<div class="bars"><p><b>Test A</b> (full model: 24.0%)</p><div><span>No second look</span><i style="width:67.5%"></i><em>−5.4</em></div><div><span>No JEPA score</span><i style="width:65%"></i><em>−5.2</em></div><div><span>No rollouts</span><i style="width:40%"></i><em>−3.2</em></div>
+<p><b>Test B</b> (full model: 21.7%)</p><div><span>No JEPA score</span><i style="width:100%"></i><em>−8.0</em></div><div><span>No SIGReg</span><i style="width:80%"></i><em>−6.4</em></div></div>
+<p class="mut">Small 19M model on GSM8K. A and B were trained differently, so don't compare across them. <a href="https://arxiv.org/abs/2611.40377">Paper</a>, Tables 11 and 12.</p>
+<p><b>It depends on the task.</b> The same part can matter a lot in one test and very little in another:</p>
+<ul class="path"><li><b>JEPA score:</b> it helped in 10 of 14 test setups, not in all of them.</li><li><b>Read-back score:</b> on long number puzzles, the 1B model fell from 80.5% to 15.4% when this score could not shape the thoughts (one run). On school math, it changed very little.</li></ul>
+<p class="mut">Paper, Figure 4 and Tables 7, 8 and 9.</p>
+
+<h2 id="s8">13. The whole thing in code</h2>
+<p class="short">Training is long, because it has scores. Using the model is short.</p>
+<h3 id="training">Training</h3>
+<pre><code>real  = encode(steps)                      # real thoughts (the answer key)
+guess = predict(question, real_past)       # easy practice, 2 passes
+roll  = predict(question, own_past_guess)  # hard practice
+
+loss  = jepa(guess, roll, block(real))     # close to the real thoughts?
+loss += sigreg(real, guess, roll)          # spread out?
+loss += read_back(real, guess, roll)       # can become words?
+loss += done(guess, roll)                  # stops on time?
+loss += answer(question, roll)             # final answer right?</code></pre>
+<h3 id="using-it">Using it</h3>
+<pre><code>thoughts = [encode(start)]
+while not done and len(thoughts) &lt; limit:
+    thought, done = predict(question, thoughts)   # 2 passes
+    thoughts.append(thought)
+
+print(answer(question, thoughts))</code></pre>
+<p><b>Where is decode?</b> It is not needed here. <b>Answer</b> writes the final answer. <b>Decode</b> writes one step from one thought. That helps in training, or when a person wants to read a thought.</p>
+<p class="mut">This is a simple sketch. The full version is Algorithm 1 in the <a href="https://arxiv.org/html/2611.40377">paper</a>.</p>
+
+<h2 id="s9">14. Settings and common mistakes</h2>
+<p class="short">Start with the paper's main settings, and avoid four known mistakes.</p>
+<div class="scroll"><table><tr><th>Setting</th><th>Start with</th></tr><tr><td>Lists per thought (K)</td><td>2</td></tr><tr><td>Passes per thought (M)</td><td>2</td></tr><tr><td>Practice passes (1 easy + 2 hard)</td><td>3</td></tr><tr><td>Batch size</td><td>128</td></tr><tr><td>Optimizer</td><td>AdamW, with a slow start</td></tr><tr><td>JEPA score weight</td><td>0, rising to 1 over 3,000 updates</td></tr><tr><td>Directions checked by SIGReg</td><td>256</td></tr><tr><td>Stop when "done" is above</td><td>0.5</td></tr></table></div>
+<p class="mut">These are the main settings in the paper (Appendix E). Some of its tests used different ones.</p>
+<h3 id="mistakes-that-break-it">Mistakes that break it</h3>
+<p>The authors found these in their own tests (Appendix A.2):</p>
+<div class="cards">
+<div class="card"><b>Pushing JEPA too early</b><p>Thoughts mean nothing yet. Let it learn to read them back first. Rushing cut one score from 86% to 55%.</p></div>
+<div class="card"><b>Numbering the thoughts</b><p>If it sees "thought 1, 2, 3…", it gets lost on longer problems. Give all thoughts the same position. One test went from 30% to 80%.</p></div>
+<div class="card"><b>Letting it skip the thinking</b><p>It may guess from the question alone. On logic puzzles, hide half of the question words when it answers. Never hide all of them.</p></div>
+<div class="card"><b>Too much empty space</b><p>Long blank padding after the answer weakens learning. Keep it tight.</p></div></div>
+
+<div class="part" id="p4"><small>Part 4</small>The formulas</div>
+<p class="mut">The same scores, written the way the paper writes them.</p>
+<div class="try" id="math-first"><b>Math you need first</b><p>These formulas use four tools. New to one? Read it in <a href="../math/core-math.html">Core Math for AI</a>.</p>
+<ul><li><a href="../math/core-math.html#dot-product">Dot product</a>: how much do two lists agree?</li><li><a href="../math/core-math.html#gradient">Gradient</a>: which way should the model change?</li><li><a href="../math/core-math.html#variance">Variance and covariance</a>: are the lists different?</li><li><a href="../math/core-math.html#gaussian">Gaussian</a>: what does a healthy set look like?</li></ul></div>
+
+<h2 id="s10">15. The full loss</h2>
+<p class="short">Add up the <a href="#s7">six scores</a>. Some get a weight in front, which says how much they count.</p>
+<div class="eq">L = λ<sub>J</sub> L<sub>JEPA</sub> + L<sub>SIGReg</sub> + w<sub>dec</sub> (L<sub>rec</sub> + L<sub>pdec</sub>) + L<sub>done</sub> + L<sub>ans</sub> + w<sub>cot</sub> L<sub>cot</sub></div>
+<ul class="sym"><li><b>L<sub>JEPA</sub></b>: is the guess close to the real thought? (Formula A)</li><li><b>L<sub>SIGReg</sub></b>: are the thoughts spread out? (Formula B)</li><li><b>L<sub>rec</sub>, L<sub>pdec</sub></b>: read back the real thought, and the guessed one</li><li><b>L<sub>done</sub>, L<sub>ans</sub></b>: did it stop on time, and is the answer right?</li><li><b>L<sub>cot</sub></b>: optional practice with written steps</li><li><b>λ<sub>J</sub></b>: how much JEPA counts. It rises from 0 to 1 in the first 3,000 updates.</li><li><b>w<sub>dec</sub>, w<sub>cot</sub></b>: how much those scores count. w<sub>dec</sub> is 1. w<sub>cot</sub> is 1 or 0.</li></ul>
+<p class="ex"><b>Example:</b> with made-up scores, every weight 1, and no written practice: 0.1 + 0.05 + (0.2 + 0.3) + 0.1 + 0.4 = <b>1.15</b>.</p>
+
+<h2 id="formula-a">16. Formula A: the prediction loss</h2>
+<p class="short">How far is the guessed thought from the real one?</p>
+<div class="eq">L<sub>JEPA</sub> = average of ( ẑ − sg(z) )²</div>
+<p><b>Say it like this:</b> "Take the guess minus the real thought, square it, and average."</p>
+<div class="scroll"><table><tr><th>Symbol</th><th>Say it</th><th>Meaning</th></tr>
+<tr><td><b>L</b></td><td>"loss"</td><td>The score</td></tr>
+<tr><td><b>z</b></td><td>"z"</td><td>The real thought</td></tr>
+<tr><td><b>ẑ</b></td><td>"z-hat"</td><td>The guessed thought. A hat usually means "a guess"</td></tr>
+<tr><td><b>sg( )</b></td><td>"stop gradient"</td><td>The block 🚫. It treats z as a fixed target</td></tr>
+<tr><td><b>( )²</b></td><td>"squared"</td><td>Multiply the number by itself</td></tr></table></div>
+<h4>Work it out</h4>
+<p>Guess ẑ = [1.0, 0.5]. Real z = [0.8, 0.9].</p>
+<div class="scroll"><table><tr><th>Step</th><th>1st number</th><th>2nd number</th></tr>
+<tr><td><b>1. Gap</b> (guess − real)</td><td>1.0 − 0.8 = 0.2</td><td>0.5 − 0.9 = −0.4</td></tr>
+<tr><td><b>2. Square it</b></td><td>0.2 × 0.2 = 0.04</td><td>−0.4 × −0.4 = 0.16</td></tr>
+<tr><td><b>3. Average</b></td><td colspan="2">(0.04 + 0.16) / 2 = <b>0.10</b></td></tr></table></div>
+<p><b>Why square the gap?</b> Two reasons. A gap of −0.4 and a gap of 0.4 are equally wrong, and squaring makes both positive. It also makes big mistakes cost much more:</p>
+<div class="scroll"><table><tr><th>Gap</th><td>0.1</td><td>0.5</td><td>1</td><td>2</td></tr><tr><th>Cost (gap²)</th><td>0.01</td><td>0.25</td><td>1</td><td>4</td></tr></table></div>
+<p>In code, it is one line. <code>detach()</code> is the block:</p>
+<pre><code>loss = ((guess - real.detach())**2).mean()</code></pre>
+<details class="more"><summary>The same formula, as the paper writes it</summary>
+<div class="eq">L<sub>JEPA</sub> = <span class="fr"><span>1</span><span>T · K · d</span></span> Σ<sub>t</sub> Σ<sub>k</sub> ‖ ẑ<sub>t,k</sub> − sg(z<sub>t,k</sub>) ‖²</div>
+<ul class="sym"><li><b>Σ</b>: add up. Here, over every step t and every list k.</li><li><b>‖ … ‖²</b>: square each gap in the list, and add them.</li><li><b>T, K, d</b>: how many steps, lists per thought, and numbers per list.</li></ul>
+<p>Adding everything and dividing by how many there are is just <b>the average</b>.</p>
+<div class="ex"><b>Example:</b> 1 step, 2 lists, 2 numbers in each, so T · K · d = 1 × 2 × 2 = 4.<br>
+List 1: gaps 0.2 and −0.4. Squares: 0.04 + 0.16 = 0.20<br>
+List 2: gaps 0.1 and −0.3. Squares: 0.01 + 0.09 = 0.10<br>
+Loss = (0.20 + 0.10) / 4 = <b>0.075</b></div></details>
+
+<h2 id="formula-b">17. Formula B: SIGReg</h2>
+<p class="short">Are the thoughts spread out in a healthy, round shape?</p>
+<h3 id="collapse">Why do we need it?</h3>
+<p>Formula A can be cheated in two ways. Formula B stops both:</p>
+<ul><li><b>One point:</b> every thought is <a href="#if-it-cheats">the same</a>.</li><li><b>One line:</b> the thoughts differ, but only in one direction.</li></ul>
+<h3 id="check-cloud">The trick: look at shadows</h3>
+<p>You can't look at a cloud with hundreds of dimensions. So SIGReg uses the <a href="../math/core-math.html#shadow">shadow idea</a>:</p>
+<ol><li>Pick a random direction.</li><li>Take the dot product of every point with it. Now you have a plain list of numbers, the shadow.</li><li>Is that list a bell curve?</li><li>Repeat for many directions. If <i>every</i> shadow is a bell curve, the cloud is round and healthy.</li></ol>
+<div class="try"><b>Try it: check the shape using shadows</b><div id="sh"></div><div class="two"><svg id="cl" viewBox="0 0 280 260" role="img" aria-label="Cloud of embeddings with the viewing direction"></svg><svg id="hi" viewBox="0 0 280 260" role="img" aria-label="Histogram of shadows against the bell curve"></svg></div>
+<label>Viewing direction <input id="an" type="range" min="0" max="180" value="45"><span id="anv"></span></label><div class="out" id="so" aria-live="polite"></div></div>
+<p>Two things to notice:</p>
+<ul><li><b>Line:</b> at 45° the shadow looks perfect. Turn to 135° and it becomes one spike. One direction can fool you, so SIGReg uses many (StepJEPA uses 256).</li><li><b>Ring:</b> its variance and covariance are exactly right, yet its shadow is not a bell. So SIGReg checks the <b>whole shape</b>, not only the spread.</li></ul>
+<h3 id="formula-b-read">Read the formula</h3>
+<div class="eq">L<sub>SIGReg</sub> = average over directions of ∫ | average of e<sup>iξa</sup> − e<sup>−ξ²/2</sup> |² e<sup>−ξ²/2</sup> dξ</div>
+<p>It looks scary, so read it as four moves:</p>
+<ol><li><b>Shadow:</b> a = v · u. Dot product of each embedding v with a random direction u of length 1.</li>
+<li><b>Fingerprint:</b> average of e<sup>iξa</sup> over all the shadows. This turns a list of numbers into a curve that identifies its shape. It is called the <i>characteristic function</i>.</li>
+<li><b>Compare:</b> a perfect bell curve has the fingerprint e<sup>−ξ²/2</sup>. Subtract the two and square the gap.</li>
+<li><b>Average:</b> add up the gap over 17 values of ξ (the Greek letter "xi") from −4 to 4. That is the ∫ sign. Then average over all directions.</li></ol>
+<p><b>What is e<sup>iξa</sup>?</b> Picture a clock hand. Each shadow value a turns the hand by the angle ξ × a. Average where all the hands point. If the shadows are all 0, every hand points the same way and the average has length 1. If the shadows are spread out, the hands disagree and the average shrinks. ξ controls how strongly we turn the hands, so each ξ tests the shape at a different level of detail.</p>
+<div class="math">Test at ξ = 1<br>perfect bell: e<sup>−1/2</sup> ≈ 0.607<br>collapsed (all shadows 0): 1<br>squared gap = (1 − 0.607)² ≈ <b>0.155</b> &nbsp; (a penalty, so the model is pushed to spread out)</div>
+<p>The same idea as a short snippet, only to make the four moves concrete:</p>
+<pre><code>shadow = z @ u                         # 1. dot products with random directions
+angle  = shadow[..., None] * xi        # 2. turn the clock hands
+bell   = exp(-xi**2 / 2)               #    fingerprint of a perfect bell
+gap    = (cos(angle).mean(0) - bell)**2 + sin(angle).mean(0)**2   # 3. compare
+loss   = trapezoid(gap * bell, xi).mean()   # 4. add over xi, average directions</code></pre>
+<p class="mut">cos and sin are the horizontal and vertical positions of the clock hand. The extra <code>* bell</code> gives less importance to large ξ.</p>
+
+<div class="part" id="p5"><small>Part 5</small>Make it better</div>
+<p class="mut">How to test a new idea, and which ideas look good.</p>
+
+<h2 id="s11">18. Test your change fairly</h2>
+<p class="short">Change one thing, and run it more than once.</p>
+<div class="cards">
+<div class="card"><b>Change one thing</b><p>Keep the model size, data and training time the same.</p></div>
+<div class="card"><b>Run it 3 times or more</b><p>Use different random seeds. One lucky run proves nothing.</p></div>
+<div class="card"><b>Try harder problems</b><p>Train on 3 to 6 steps. Test on 8 and 10.</p></div>
+<div class="card"><b>Shuffle the thoughts</b><p>The score should crash. If it doesn't, the model isn't using them. In the paper, it fell by over 90% on number puzzles.</p></div></div>
+
+<h2 id="s12">19. Where you can improve it</h2>
+<p class="short"><b>More room per thought</b> looks the most promising so far.</p>
+<p>Score on 8-step problems:</p>
+<div class="bars"><div><span>1 list</span><i style="width:11.9%"></i><em>11.9%</em></div><div><span>2 lists</span><i style="width:21.0%"></i><em>21.0%</em></div><div><span>4 lists</span><i style="width:34.2%"></i><em>34.2%</em></div><div><span>Writing it out</span><i class=g style="width:30.3%"></i><em>30.3%</em></div></div>
+<p class="mut">19M model, average of 3 runs. With 4 lists, the runs differed by about 13 points (standard deviation), so this is promising but not proven. Tables 1 and 12.</p>
+<p class="ask"><b>I also asked:</b> <a href="#q-size">Does going from 2 to 4 lists make the model bigger?</a> · <a href="#q-16">Would 16 lists be even better?</a> · <a href="#q-heads">More lists, more heads or a wider model?</a></p>
+<h3 id="more-ideas">Ideas from the paper</h3>
+<div class="cards">
+<div class="card"><b>Find the steps itself</b><p>Today a person or a tool must split the steps first.</p></div>
+<div class="card"><b>Write down key facts</b><p>Think in numbers, but write big numbers and names as text. In one test, it got 0% when answers were bigger than any in training.</p></div>
+<div class="card"><b>Try many paths</b><p>Today it follows one path. It could try a few and pick the best.</p></div>
+<div class="card"><b>Make training cheaper</b><p>On GSM8K, the 1B model took about 83 GPU-hours. Written reasoning took about 0.9.</p></div></div>
+
+<h2 id="s13">20. Build it in this order</h2>
+<p class="short">Start tiny, and add one part at a time.</p>
+<ol class="path"><li><b>A tiny JEPA</b> on made-up numbers. It runs on a laptop.</li><li><b>Remove SIGReg</b> and watch it collapse. Put it back.</li><li><b>A small picture JEPA.</b> Test it with a linear probe.</li><li><b>A small StepJEPA</b> on logic puzzles (ProntoQA). In the paper, the 19M model trained in about 1 hour on one A100 GPU. It used 1 pass per thought here, and hid half of the question words.</li><li><b>Change one thing.</b> Test it fairly.</li></ol>
+
+<div class="part" id="p6"><small>Part 6</small>Questions I asked</div>
+<p class="mut">Things I wondered about while learning. Open the ones you want.</p>
+
+<h2 id="q1">About the model</h2>
+<details class="more" id="q-layer"><summary>What is inside one layer?</summary>
+<p>Two main parts. <b>Attention</b> moves information between items. <b>Feed-forward</b> works on each item alone. Each part <b>adds</b> its result to what was already there.</p>
+<svg viewBox="0 0 345 468" style="max-width:440px;margin:14px auto" role="img" aria-label="Inside one layer. The items go through LayerNorm and attention, and the old values are added back. Then they go through LayerNorm and feed-forward, and the old values are added back again."><text x="150" y="18" text-anchor="middle" style="font-size:14px;fill:var(--fg)">items (words or thoughts)</text><path class="ar" d="M150 26V62"/><rect class="bx" x="50" y="68" width="200" height="34" rx="9"/><text x="150" y="90.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">steady size</text><path class="ar" d="M150 104V120"/><rect class="bx" x="50" y="126" width="200" height="54" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="150" y="150.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">attention</text><text x="150" y="168.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">items look at each other</text><path class="ar" d="M150 182V200"/><circle cx="150" cy="219" r="13" class="bx"/><text x="150" y="225" text-anchor="middle" style="font-size:18px;fill:var(--fg)">+</text><path class="ar" d="M150 42H290V219H168" style="stroke:var(--b);stroke-dasharray:5 4"/><text x="298" y="124" text-anchor="start" style="font-size:12.5px;fill:var(--b)">keep</text><text x="298" y="140" text-anchor="start" style="font-size:12.5px;fill:var(--b)">the old</text><path class="ar" d="M150 234V272"/><rect class="bx" x="50" y="278" width="200" height="34" rx="9"/><text x="150" y="300.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">steady size</text><path class="ar" d="M150 314V330"/><rect class="bx" x="50" y="336" width="200" height="54" rx="9" style="stroke:var(--a);stroke-width:3"/><text x="150" y="360.0" text-anchor="middle" style="font-size:14px;fill:var(--fg)">feed-forward</text><text x="150" y="378.0" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">each item works alone</text><path class="ar" d="M150 392V410"/><circle cx="150" cy="429" r="13" class="bx"/><text x="150" y="435" text-anchor="middle" style="font-size:18px;fill:var(--fg)">+</text><path class="ar" d="M150 252H290V429H168" style="stroke:var(--b);stroke-dasharray:5 4"/><text x="298" y="334" text-anchor="start" style="font-size:12.5px;fill:var(--b)">keep</text><text x="298" y="350" text-anchor="start" style="font-size:12.5px;fill:var(--b)">the old</text><path class="ar" d="M150 444V464"/></svg>
+<p><b>Attention.</b> Each item makes three lists: a <b>query</b> (what am I looking for?), a <b>key</b> (what do I have?) and a <b>value</b> (what do I pass on?). The query is compared with every key using a <a href="../math/core-math.html#dot-product">dot product</a>.</p>
+<div class="ex">"Tom has 3 boxes. He…" Who is "He"?<br>
+Scores: Tom 3, boxes 1, He 2. As shares: <b>67%</b>, 9%, 24%.<br>
+"He" takes 67% of its new information from Tom.</div>
+<p>It can only look at itself and at earlier items. The small model does this 6 times side by side. Each one is a <b>head</b>, and can look for something different.</p>
+<p><b>Feed-forward.</b> It makes the list longer (often 4 times), turns down the parts that don't matter, and makes it short again:</p>
+<div class="ex">[2, 1] → longer: [3, 1, −1] → negatives become 0: [3, 1, 0] → short again</div>
+<p class="mut">These numbers are made up, and some words are left out of the first example. Newer models use a smoother rule than "negatives become 0".</p>
+</details>
+<details class="more" id="q-modern"><summary>Does it use RoPE, KV cache and other modern parts?</summary>
+<p>Yes, but StepJEPA did not invent them. They come from the language model it starts with.</p>
+<div class="scroll"><table><tr><th>Part</th><th>What it does</th><th>In the paper's models</th></tr>
+<tr><td><b>Residual connection</b></td><td>Adds a layer's input back to its output, so nothing is lost on the way</td><td>All of them</td></tr>
+<tr><td><b>RoPE</b></td><td>Tells the model the order of the items, by rotating numbers inside attention</td><td>The small models and Llama 1B. GPT-2 uses older, learned positions</td></tr>
+<tr><td><b>Grouped attention</b></td><td>Heads share some memory, so the cache is smaller</td><td>Llama 1B</td></tr>
+<tr><td><b>KV cache</b></td><td>Keeps past work, so it is not computed again</td><td>Used when answering</td></tr></table></div>
+<p><b>What StepJEPA changes:</b> the cache stores finished <b>thoughts</b>, not a long list of written words. And on most tasks, all thoughts share the same starting RoPE position. <a href="#mistakes-that-break-it">The common mistakes</a> show why.</p>
+</details>
+<details class="more" id="q-teacher"><summary>Where is the slow teacher?</summary>
+<p>There isn't one. I-JEPA keeps a <a href="how-jepa-works.html#w-teacher">slow copy</a> of its encoder to help stop collapse. StepJEPA uses the block and <a href="how-jepa-works.html#w-spread">SIGReg</a> instead, so it needs only one model.</p>
+</details>
+<details class="more" id="q-diffusion"><summary>Is this like a diffusion model?</summary>
+<p>A little. Both make a rough version first and then improve it, and both work on many things at once instead of one word at a time.</p>
+<div class="scroll"><table><tr><th></th><th>Diffusion language model</th><th>StepJEPA</th></tr>
+<tr><td><b>Starts from</b></td><td>Noise, or hidden words</td><td>Learned starter lists, with no noise</td></tr>
+<tr><td><b>Improves</b></td><td>Usually the words</td><td>One thought</td></tr>
+<tr><td><b>Passes</b></td><td>Often many</td><td>Usually 2</td></tr>
+<tr><td><b>Order</b></td><td>Can fill in words in any order</td><td>Thought 1, then 2, then 3</td></tr></table></div>
+<p>The final answer is still written the normal way, one word at a time.</p>
+</details>
+
+<h2 id="q2">About the thoughts</h2>
+<details class="more" id="q-empty"><summary>Can one of the 2 lists be empty?</summary>
+<p>No. There is no "empty" marker, and LayerNorm keeps each list at a steady size, so it can't be all zeros. The lists don't split the words between them either. Each one is a mix of all the words.</p>
+</details>
+<details class="more" id="q-longer"><summary>Can it think for longer than it practiced?</summary>
+<p>Yes, the number of thoughts is not fixed. But the score drops as questions get longer. This 1B model practiced only on 3 to 6 steps:</p>
+<div class="bars"><p><b>3 to 6 steps</b></p><div><span>StepJEPA</span><i style="width:98.8%"></i><em>98.8%</em></div><div><span>Writing it out</span><i class=g style="width:99.9%"></i><em>99.9%</em></div><p><b>8 steps</b></p><div><span>StepJEPA</span><i style="width:80.5%"></i><em>80.5%</em></div><div><span>Writing it out</span><i class=g style="width:55.5%"></i><em>55.5%</em></div><p><b>10 steps</b></p><div><span>StepJEPA</span><i style="width:39.3%"></i><em>39.3%</em></div><div><span>Writing it out</span><i class=g style="width:31.7%"></i><em>31.7%</em></div></div>
+<p class="mut">Number puzzles. <a href="https://arxiv.org/abs/2611.40377">Paper</a>, Table 1.</p>
+</details>
+<details class="more" id="q-fix"><summary>Can it go back and fix a thought?</summary>
+<p>No. Each thought is kept once it is made. And "done" only means "this was the last step". It does not mean "this is right". So a wrong start usually gives a wrong answer, not a longer search.</p>
+</details>
+<details class="more" id="q-notice"><summary>Can we notice when it made a mistake?</summary>
+<p>Often, yes. Turn the last thought into words, and compare it with the final answer. On school math, the two matched in 87% of the right answers, but only 31% of the wrong ones.</p>
+<p>The authors suggest using this later to try several paths and drop the bad ones.</p>
+<p class="mut">124M model, one run. <a href="https://arxiv.org/abs/2611.40377">Paper</a>, Section 4.3 and Appendix C.</p>
+</details>
+
+<h2 id="q3">About training</h2>
+<details class="more" id="q-data"><summary>Which datasets does the paper use?</summary>
+<p>The main ones, with the number of training examples:</p>
+<div class="scroll"><table><tr><th>Dataset</th><th>What it is</th><th>Training examples</th><th>Can you get it?</th></tr>
+<tr><td><b>ProntoQA</b></td><td>Logic puzzles</td><td>9,000</td><td>Yes. <a href="https://github.com/asaparov/prontoqa">Make it with public code</a></td></tr>
+<tr><td><b>GSM8k-Aug</b></td><td>School math</td><td>385,620</td><td>Yes. <a href="https://huggingface.co/datasets/whynlp/gsm8k-aug">Download</a></td></tr>
+<tr><td><b>ProsQA</b></td><td>Paths through made-up families</td><td>17,886</td><td>Yes. <a href="https://github.com/facebookresearch/coconut/tree/main/data">Download</a></td></tr>
+<tr><td><b>iGSM-Small</b></td><td>Number puzzles</td><td>100,000</td><td>Not yet. The authors changed <a href="https://github.com/facebookresearch/iGSM">iGSM</a>, and their version is not out</td></tr></table></div>
+<p>ProsQA-Hard, Symmetric Deduction, the mazes and the cellular automata also come from the authors' own code, so they are not out yet.</p>
+<p><b>Start with ProntoQA.</b> It is small and public, and the 19M model scored 98.6% on it.</p>
+<p class="mut"><a href="https://arxiv.org/abs/2611.40377">Paper</a>, Appendix B. Checked on December 17, 2026.</p>
+</details>
+<details class="more" id="q-wrong"><summary>Do we have to write wrong examples by hand?</summary>
+<p>No. The model makes its own. Its guesses are never perfect, so it practices with the kind of mistakes it really makes.</p>
+</details>
+<details class="more" id="q-reward"><summary>Is there a reward model?</summary>
+<p>No. StepJEPA learns only from its loss. In training we have the correct steps, so every guess can be compared with a real target.</p>
+<div class="scroll"><table><tr><th></th><th>Loss (StepJEPA)</th><th>Reward (reinforcement learning)</th></tr>
+<tr><td><b>Needs</b></td><td>The correct steps</td><td>A way to judge the result</td></tr>
+<tr><td><b>Tells the model</b></td><td>How far off each number is, and which way to move it</td><td>How good the whole try was</td></tr>
+<tr><td><b>Who scores it</b></td><td>A formula</td><td>A rule, such as "is the answer 7?", or a second trained model (a reward model)</td></tr></table></div>
+<p>The two can be combined: learn from the steps first, then use rewards. The paper tried rewards only in a side test, to choose between writing and thinking in numbers. It is listed under "negative results" (Appendix F).</p>
+</details>
+<details class="more" id="q-weak"><summary>Which job is weak? How can I tell?</summary>
+<p>Compare the two read-back scores:</p>
+<div class="scroll"><table><tr><th>Read back (real)</th><th>Read back (guess)</th><th>What it tells you</th></tr>
+<tr><td>High</td><td>High</td><td>Encode or decode is weak. Fix this first.</td></tr>
+<tr><td>Low</td><td>High</td><td>Predict is weak. Encode and decode already work on real thoughts.</td></tr>
+<tr><td>Low</td><td>Low</td><td>The thoughts are good. Now look at the done and answer scores.</td></tr></table></div>
+</details>
+
+<h2 id="q4">About making it better</h2>
+<details class="more" id="q-size"><summary>Does going from 2 to 4 lists make the model bigger?</summary>
+<p>Almost not at all. The same weights handle every list, so it adds only about 1,500 numbers to 19 million. Training gets a little slower, because there are more items to look at. Our rough estimate is 5 to 15%.</p>
+</details>
+<details class="more" id="q-16"><summary>Would 16 lists be even better?</summary>
+<p>Nobody knows yet. The paper's list test stopped at 4. More lists give more space, but they also cost something:</p>
+<ul><li><b>Less squeezing.</b> "12 − 5 = 7" is only about 5 to 10 word pieces. With 16 lists, the thought is bigger than the words.</li><li><b>More to guess.</b> The predictor must get 16 lists right, not 2.</li><li><b>More work.</b> 8 thoughts with 16 lists is 128 items for attention to look at, not 16.</li></ul>
+<p><b>A fair test:</b> train with 1, 2, 4, 8 and 16 lists. Change nothing else, and run each one several times. Look for the point where the score stops rising.</p>
+<p><b>Another idea to test:</b> let the model choose, with few lists for an easy step and more for a hard one.</p>
+</details>
+<details class="more" id="q-heads"><summary>More lists, more heads or a wider model?</summary>
+<p>The number of heads does not limit the number of lists. Each head looks at all the items, if there are 10 or 1,000.</p>
+<div class="scroll"><table><tr><th>Change</th><th>What you get</th><th>Model size</th></tr>
+<tr><td><b>More lists</b> (2 → 4)</td><td>More room per thought</td><td>19M, almost the same</td></tr>
+<tr><td><b>More heads</b> (6 → 12)</td><td>More ways to look, but each head gets half the numbers (64 → 32)</td><td>19M, the same</td></tr>
+<tr><td><b>Wider model</b> (384 → 768)</td><td>Longer lists, so more room everywhere</td><td>About 76M, 4 times bigger</td></tr></table></div>
+<p><b>Try lists first.</b> They add room for almost no extra size. Then try a wider model, and keep about 64 numbers per head.</p>
+</details>
+
+<h2 id="check-yourself">Check yourself</h2>
+<p>Say your answer out loud before opening each one.</p>
+<details><summary>What does StepJEPA hide?</summary><p>The next thought.</p></details>
+<details><summary>Why must StepJEPA practice with its own guesses?</summary><p>In real use, it only has its own guesses. It must learn to handle its own mistakes.</p></details>
+<details><summary>Why let it read thoughts back before pushing the JEPA score?</summary><p>At first the thoughts mean nothing. There is nothing useful to predict yet.</p></details>
+<details><summary>The JEPA score is low, but SIGReg and read-back are high. What happened?</summary><p>The thoughts collapsed. They are all the same, so the guess is always right, but the words can't come back.</p></details>
+<details><summary>Why can't the decoder see the question?</summary><p>So the meaning has to be inside the thought. If it saw the question, it could work out the step without the thought.</p></details>
+<details><summary>Every number in the embedding has variance 1. Could it still be unhealthy?</summary><p>Yes. The numbers could be copies of each other, so the points lie on a line. Covariance shows this. The ring shows that even good covariance doesn't guarantee a Gaussian shape.</p></details>
+<details><summary>Why does SIGReg need many directions?</summary><p>A bad shape can look fine from one direction, as the line does at 45°.</p></details>
+<details><summary>What does sg(z) do, in your own words?</summary><p>It keeps z's value but blocks learning through it. The prediction moves to the target, not the target to the prediction.</p></details>
+<h2 id="rebuild">Rebuilding it myself</h2>
+<p>I am training this model on my own laptop, starting with the smallest test in the paper. Every setting, guess and result is in <a href="stepjepa-replication.html">Rebuilding StepJEPA: My Notes</a>.</p>
+<h2 id="next">Next: neural networks from the start</h2>
+<p>My next notes will begin with one neuron, then layers, then how a network learns. After that comes a deep dive into attention and feed-forward.</p>
+<h2 id="credits">Sources and credits</h2>
+<p>Have a question, or found a mistake? Email me at <a href="mailto:40-rattle-anatomy@icloud.com">40-rattle-anatomy@icloud.com</a>.</p>
+<ul class="path"><li><a href="https://arxiv.org/abs/2611.40377">StepJEPA</a>: Elshabrawy, Utiyama and Aji, 2026. Version 3. The formulas are from Section 2.2 and Appendix A.</li><li><a href="https://arxiv.org/abs/2511.08544">LeJEPA</a>: Balestriero and LeCun, 2025. It introduced SIGReg.</li><li><a href="https://arxiv.org/abs/2110.14168">GSM8K</a>: Cobbe et al., 2021. The school math problems.</li><li><a href="https://arxiv.org/abs/2210.01240">ProntoQA</a>: Saparov and He, 2022. The logic puzzles.</li></ul>
+</main><script>
+const $=i=>document.getElementById(i);
+document.querySelectorAll('.v').forEach((g,k)=>{const o=[[.9,.4,.7,.25],[.8,.3,.95,.5],[.7,.4,.85,.6]][k%3];g.innerHTML=o.map((v,i)=>`<rect x="0" y="${i*14}" width="18" height="13" fill="var(--a)" opacity="${v}"/>`).join('')});
+const C=[['Question','text',''],['Start','[0.1, −0.3, …]','(start)'],['Thought 1','[0.8, 0.2, …]','3 × 4 = 12'],['Thought 2','[−0.4, 0.9, …]','12 − 5 = 7'],['Answer','7','7']];
+const D=['The model reads the question.','It gets ready to think.','First thought. No words are written. "Am I done?" Not yet.','Second thought. "Am I done?" Yes. So it stops.','It writes only the answer: 7.'];
+let q=0;function ds(){$('ch').innerHTML=C.map((c,i)=>`<div class="chip${i==q?' cur':''}" style="opacity:${i<=q?1:.2}"><small>${c[0]}</small><span>${i>q?'…':$('sv').checked&&i>0&&i<4?c[2]:c[1]}</span></div>`).join('');$('sd').textContent=D[q];$('sb').disabled=q==0;$('sn').disabled=q==4}
+$('sn').onclick=()=>{q++;ds()};$('sb').onclick=()=>{q--;ds()};$('sv').onchange=ds;ds();
+let wx=0;$('wd').innerHTML='There are 3 boxes . Each has 4 pens . So 3 × 4 = 12'.split(' ').map(t=>{const w=14+t.length*8,r=`<rect x="${wx}" y="28" width="${w}" height="34" rx="5" fill="var(--code)" stroke="var(--line)"/><text x="${wx+w/2}" y="50" text-anchor="middle" style="font-size:13px;fill:var(--fg)">${t}</text>`;wx+=w+5;return r}).join('')+`<text x="${wx+4}" y="50" style="font-size:15px">… and more</text>`;
+(()=>{let s='';const N=['Question','Thought 1','Thought 2','Answer'];s='';N.forEach((n,i)=>{s+=`<text x="${185+i*92}" y="20" text-anchor="middle" style="font-size:14px">${n}</text><text x="125" y="${56+i*48}" text-anchor="end" style="font-size:14px;fill:var(--fg)">${n} sees</text>`;N.forEach((_,j)=>{s+=`<rect x="${142+j*92}" y="${32+i*48}" width="86" height="42" rx="5" fill="${j<=i?'var(--a)':'var(--line)'}" opacity="${j<=i?.8:.6}"/>`})});$('at').innerHTML=s})();
+(()=>{
+const f=(x,n=2)=>(Math.abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+const ln=(x1,y1,x2,y2,c,w=2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const tx=(x,y,t,e='')=>`<text x="${x}" y="${y}" ${e}>${t}</text>`;
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},N=600,G=[];for(let i=0;i<N;i++){const r=Math.sqrt(-2*Math.log(rnd())),t=2*Math.PI*rnd();G.push([r*Math.cos(t),r*Math.sin(t)])}
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+(()=>{const m0=mean(G.map(p=>p[0])),m1=mean(G.map(p=>p[1]));G.forEach(p=>{p[0]-=m0;p[1]-=m1});const s=Math.sqrt(mean(G.map(p=>p[0]**2)));G.forEach(p=>p[0]/=s);const c=mean(G.map(p=>p[0]*p[1]));G.forEach(p=>p[1]-=c*p[0]);const t=Math.sqrt(mean(G.map(p=>p[1]**2)));G.forEach(p=>p[1]/=t)})();
+const shapes={'Healthy (round)':G,'Collapsed to a point':G.map(()=>[0,0]),'Collapsed to a line':G.map(p=>[p[0]*Math.SQRT1_2,p[0]*Math.SQRT1_2]),'Stretched':G.map(p=>[1.5*p[0],.4*p[1]]),'Ring':G.map((p,i)=>{const t=2*Math.PI*i/N;return[Math.SQRT2*Math.cos(t),Math.SQRT2*Math.sin(t)]})};let cur='Healthy (round)';
+const xi=Array.from({length:17},(_,i)=>-4+i/2);const shadow=(P,a)=>P.map(p=>p[0]*Math.cos(a)+p[1]*Math.sin(a));
+function score(s){let t=0;xi.forEach((x,i)=>{const b=Math.exp(-x*x/2),c=mean(s.map(v=>Math.cos(x*v)))-b,q=mean(s.map(v=>Math.sin(x*v)));t+=(c*c+q*q)*b*.5*(i==0||i==16?.5:1)});return t}
+Object.keys(shapes).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{cur=k;sig()};$('sh').append(b)});
+function sig(){const P=shapes[cur],d=+$('an').value,a=d*Math.PI/180,s=shadow(P,a);[...$('sh').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==cur));$('anv').textContent=d+'°';
+const c=130,S=34,dx=118*Math.cos(a),dy=118*Math.sin(a);$('cl').innerHTML=P.filter((_,i)=>i%2==0).map(p=>`<circle cx="${140+S*p[0]}" cy="${c-S*p[1]}" r="2.5" fill="var(--a)" opacity=".55"/>`).join('')+ln(140-dx,c+dy,140+dx,c-dy,'var(--b)',2)+tx(4,14,'embeddings and viewing direction');
+const B=28,h=Array(B).fill(0);s.forEach(v=>{const i=Math.floor((v+3.5+1e-9)/7*B);if(i>=0&&i<B)h[i]++});const Y=v=>225-Math.min(v,.95)*205;let p='';for(let v=-3.5;v<=3.5;v+=.1)p+=`${10+(v+3.5)/7*260},${Y(Math.exp(-v*v/2)/2.5066)} `;
+$('hi').innerHTML=h.map((v,i)=>{const y=Y(v/N/.25);return`<rect x="${10+i*260/B}" y="${y}" width="${260/B-1}" height="${225-y}" fill="var(--a)" opacity=".5"/>`}).join('')+`<polyline points="${p}" fill="none" stroke="var(--b)" stroke-width="2.5"/>`+ln(10,225,270,225,'var(--line)',1)+tx(4,14,'shadows (bars) vs bell curve (line)')+tx(140,243,'0','text-anchor="middle"');
+const m0=mean(P.map(p=>p[0])),m1=mean(P.map(p=>p[1])),v=(i,j)=>mean(P.map(p=>(p[i]-[m0,m1][i])*(p[j]-[m0,m1][j])));let all=0;for(let k=0;k<36;k++)all+=score(shadow(P,k*Math.PI/36))/36;
+$('so').innerHTML=`Variances: <b>${f(v(0,0))}</b> and <b>${f(v(1,1))}</b>, covariance: <b>${f(v(0,1))}</b><br>SIGReg penalty from this direction: <b>${f(score(s),3)}</b>, averaged over 36 directions: <b>${f(all,3)}</b> (0 is perfect)`}
+$('an').oninput=sig;sig();
+})();
+document.querySelectorAll('svg[data-m]').forEach(s=>{const d=document.createElement('div');d.className='ph';d.setAttribute('role','img');d.setAttribute('aria-label',s.getAttribute('aria-label'));s.dataset.m.split(/(?=[|>])/).forEach(c=>{const b=c.replace(/^[|>]/,''),w=+b.split(' ')[2],k=s.cloneNode(true);if(c[0]=='>'){const a=document.createElement('div');a.className='dn';a.textContent='↓';d.append(a)}k.removeAttribute('data-m');k.removeAttribute('role');k.removeAttribute('aria-label');k.setAttribute('aria-hidden','true');k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));k.setAttribute('viewBox',b);k.style.maxWidth=w*1.1+'px';if(d.childNodes.length&&c[0]=='|')k.style.marginTop='18px';d.append(k)});s.parentNode.after(d)});
+(()=>{const n=$('toc'),b=$('tocb'),H=[...document.querySelectorAll('main .part[id],main h2[id]')],L=H.map(h=>{const a=document.createElement('a'),p=h.className=='part';a.href='#'+h.id;a.className=p?'l1':h.tagName=='H2'?'l2':'l3';a.textContent=p?h.firstChild.textContent+': '+h.lastChild.textContent:h.textContent;n.append(a);return a});
+const open=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Close':'☰ Contents';if(o)show()};let cur=-1;
+const show=()=>{const a=L[cur];if(a&&n.clientHeight){const t=a.offsetTop;if(t<n.scrollTop+40||t>n.scrollTop+n.clientHeight-80)n.scrollTop=t-n.clientHeight/3}};
+const spy=()=>{let i=-1;H.forEach((h,k)=>{if(h.getBoundingClientRect().top<120)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=H.length-1;if(i==cur)return;if(L[cur])L[cur].removeAttribute('aria-current');cur=i;if(L[i])L[i].setAttribute('aria-current','true');show()};
+b.onclick=()=>open(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))open(false)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&n.classList.contains('open')){open(false);b.focus()}});document.addEventListener('click',e=>{if(!n.contains(e.target)&&e.target!=b)open(false)});
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy()})();
+
+(()=>{const T={encode:"<b>In:</b> the words of one step.<br><b>Out:</b> squeeze keeps what matters and makes the real thought.",predict:"<b>In:</b> the question and the past thoughts.<br><b>Out:</b> W<sub>out</sub> makes the guessed thought. A small extra part also says if it is done.",decode:"<b>In:</b> one thought, and the words written so far. It can't see the question.<br><b>Out:</b> the next word of that step.",answer:"<b>In:</b> the question, all the thoughts, and the words written so far.<br><b>Out:</b> the next word of the final answer."},o=document.getElementById("jobo"),first=o.innerHTML,bs=[...document.querySelectorAll("#jobb button")];
+bs.forEach(b=>b.onclick=()=>{const k=b.getAttribute("aria-pressed")==="true"?"":b.dataset.k;bs.forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));document.querySelectorAll("#jobs4 [data-j]").forEach(e=>e.style.opacity=!k||e.dataset.j.split(" ").includes(k)?1:.2);o.innerHTML=k?T[k]:first})})();
+(()=>{const f=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=="DETAILS"){e.open=true;e.scrollIntoView()}};addEventListener("hashchange",f);document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#q-"]');if(a&&a.hash==location.hash)f()});f()})();
+(()=>{const c=$('stars'),d=Math.min(devicePixelRatio||1,2),draw=()=>{const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d,d);x.fillStyle='#fff';let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<w*h/6000;i++){const a=r()*w,b=r()*h;x.globalAlpha=(.15+r()*.55)*Math.max(0,1-b/h);x.beginPath();x.arc(a,b,.4+r()*.9,0,7);x.fill()}};draw();addEventListener('resize',draw)})();
+</script></body></html>

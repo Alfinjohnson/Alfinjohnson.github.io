@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding StepJEPA: My Notes | Alfin Johnson</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+:root{--bg:#fbfaf7;--fg:#23262b;--mut:#646a73;--line:#dcd9d0;--card:#fff;--a:#1f5fbf;--b:#c2541b;--code:#f1efe8}
+@media(prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e6e6e3;--mut:#a0a6af;--line:#363a41;--card:#1f2227;--a:#7fb0ff;--b:#ff9d66;--code:#262a30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:48px 20px 96px}h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}h2{font-size:1.5rem;margin:64px 0 8px;line-height:1.3}h3{font-size:1.1rem;margin:30px 0 4px}
+p{margin:12px 0}.mut{color:var(--mut)}a{color:var(--a)}
+.math{font:1rem/1.8 system-ui,sans-serif;background:var(--code);padding:12px 18px;border-radius:8px;overflow-x:auto;margin:14px 0}
+pre{background:var(--code);padding:14px 18px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.55}code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.try{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px;margin:22px 0}.try>b:first-child{display:block;margin-bottom:6px}
+svg{display:block;width:100%;height:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+label{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:.92rem;margin:8px 0}input{width:100%;accent-color:var(--a)}
+button{font:inherit;font-size:.9rem;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);cursor:pointer;margin:4px 4px 4px 0}button[aria-pressed=true]{border-color:var(--a);color:var(--a);font-weight:600}
+.out{font-size:.95rem;min-height:3.2em;margin-top:10px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:14px 0}td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer}text{fill:var(--mut);font-size:12px}
+.bx{fill:var(--code);stroke:var(--mut);stroke-width:1.5}svg .bt{fill:var(--fg);font-size:15px;text-anchor:middle}.ar{fill:none;stroke:var(--mut);stroke-width:2;marker-end:url(#ah)}.pipe g{transition:opacity .25s}.on .bx{stroke:var(--a);stroke-width:3}button:disabled{opacity:.4;cursor:default}
+#ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{flex:1 1 112px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}.chip small{display:block;color:var(--mut)}.chip span{font-size:.9rem;font-variant-numeric:tabular-nums}.cur{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+@media(prefers-reduced-motion:reduce){.pipe g{transition:none}}
+svg text{font-size:13px}.wide{margin:20px 0}.wide>svg{min-width:600px}
+.part{margin:96px 0 0;padding-top:22px;border-top:4px solid var(--a);font-size:1.9rem;font-weight:700;line-height:1.25}.part small,nav small{display:block;font-size:.85rem;font-weight:400;color:var(--mut)}.part+h2{margin-top:32px}nav a.card{text-decoration:none;color:var(--fg)}nav a.card:hover{border-color:var(--a)}
+.maskrow{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.maskrow>svg{flex:1 1 200px}.sw{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-2px;margin-right:6px}.path li{margin:10px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.three{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.three{grid-template-columns:1fr}}.card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px}.card p{margin:4px 0}.card small{color:var(--mut)}
+.zr{display:flex;align-items:center;gap:8px;font-size:1.9rem;margin:8px 0}.zr i{width:44px;height:34px;background:var(--a);border-radius:5px}
+.bars>div{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font-size:.95rem;margin:6px 0}.bars i{height:22px;background:var(--a);border-radius:0 4px 4px 0}.bars i.g{background:var(--mut);opacity:.6}.bars em{font-style:normal}
+html{scroll-behavior:smooth}h2,h3,.part{scroll-margin-top:24px}
+#toc{position:fixed;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;font-size:.88rem;line-height:1.4}#toc>b{display:block;margin:0 0 8px 10px}
+#toc a{display:block;padding:5px 10px;color:var(--mut);text-decoration:none;border-left:3px solid transparent}#toc a:hover{color:var(--fg)}#toc .l1{margin-top:14px;font-weight:700;color:var(--fg)}#toc .l3{padding-left:28px;font-size:.82rem}#toc a[aria-current]{color:var(--a);border-color:var(--a);font-weight:600}
+#tocb{position:fixed;right:16px;bottom:16px;z-index:6;margin:0;padding:10px 16px;background:var(--a);color:var(--bg);border-color:var(--a);font-weight:600}
+@media print{#toc,#tocb{display:none}body{padding-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ph{display:none;margin:20px 0}.ph svg{margin:auto}.ph .dn{text-align:center;color:var(--mut);font-size:1.5rem;line-height:1;margin:8px 0}.wds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.wds span,.wds b{padding:4px 9px;border-radius:6px;background:var(--code);border:1px solid var(--line);font-size:.9rem}.wds b{background:var(--a);color:var(--bg);border-radius:18px;padding:6px 14px}
+@media(max-width:640px){.lg{display:none}.ph{display:block}body{font-size:17px}main{padding:32px 16px 88px}h1{font-size:1.8rem}h2{margin-top:48px}.part{margin-top:64px;font-size:1.6rem}.cards{grid-template-columns:1fr}nav.cards{grid-template-columns:1fr 1fr}.card>svg{max-width:320px;margin:0 auto 8px}.try{padding:14px}button{min-height:44px}pre{font-size:.76rem;padding:12px 14px}.bars>div{grid-template-columns:104px 1fr 52px;gap:8px}#at text,#jobs text{font-size:17px!important}.path{padding-left:24px}}
+.more{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 16px;margin:16px 0}.more summary{color:var(--a);font-weight:600}
+h4{font-size:1.12rem;margin:34px 0 6px;padding-top:14px;border-top:1px solid var(--line)}.eq{background:var(--card);border-left:4px solid var(--a);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:1.06rem;font-weight:600;line-height:1.7}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5}.fr>span{padding:4px 8px}.fr>span:first-child{border-bottom:2px solid var(--fg)}.sym{margin:8px 0 14px;padding-left:22px;font-size:.95rem;color:var(--mut)}.sym b{color:var(--fg)}.sym li{margin:4px 0}.ex{background:var(--code);border-radius:8px;padding:12px 16px}sup{line-height:0}
+.short{font-size:1.1rem;border-left:4px solid var(--a);padding:2px 0 2px 16px;margin:12px 0 22px}.ask{font-size:.92rem;color:var(--mut);margin:22px 0 0}.part+.mut{margin-top:4px}details.more[id]{scroll-margin-top:24px}
+</style>
+<style>
+/* The look: same night sky as the home page */
+:root{color-scheme:light dark;--bg:#f7f7fb;--fg:#23252e;--hi:#0e1017;--mut:#5b6170;--line:#1b1f2e24;--card:#fff;--a:#1f5fbf;--b:#b84a12;--code:#1b1f2e0d;--try1:#fff;--try2:#ffffffa6;--pop:#fff;--sky:#dcd6f3;--patch:#fff;--net:#1b1f2e;--star:0;--glow:var(--gl,#6a43a8);--sans:system-ui,sans-serif;--read:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d13;--fg:#e9ebf0;--hi:#fff;--mut:#a3aab8;--line:#ffffff1f;--card:#ffffff0a;--a:#7fb0ff;--b:#ff9d66;--code:#ffffff0f;--try1:#ffffff12;--try2:#ffffff07;--pop:#1b1f2b;--sky:#1d2038;--patch:#0d0f17;--net:#fff;--star:1;--glow:var(--gd,#d3adff)}}
+html{background:var(--bg)}body{font:20px/1.7 var(--read);overflow-x:clip;padding:0;background:none}svg{font-family:var(--sans)}main{position:relative;z-index:0;max-width:720px;padding:0 24px 120px}
+h1,h2,h3,h4,.part,nav,table,button,label,.cards,.try,.out,.bars,.math,.eq,.sym,.ph,.mut,summary,#toc{font-family:var(--sans)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+h2{font-size:1.75rem;letter-spacing:-.02em;margin:88px 0 10px}h3{font-size:1.15rem;margin-top:40px}
+h3[id^="w-"],h3#decide{font-size:1.5rem;letter-spacing:-.02em;margin:110px 0 8px}h4{border:0;padding:0;margin:48px 0 6px}
+p.mut{font-size:.84rem;line-height:1.6}
+.hero{position:relative;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;min-height:min(620px,86vh);margin:0 -120px;padding:24px 0 8px}
+.hero::before{content:"";position:absolute;z-index:-2;top:-120px;bottom:-60px;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(60% 75% at 72% 48%,var(--sky) 0,var(--bg) 100%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+#stars{position:absolute;z-index:-1;top:-120px;left:50%;width:100vw;height:calc(100% + 120px);transform:translateX(-50%);pointer-events:none;opacity:var(--star)}
+.hero h1{font-size:clamp(4.2rem,13vw,7.4rem);line-height:.92;letter-spacing:-.055em;margin:0 0 26px}.hero h1 small{display:block;font-size:1.3rem;line-height:1.3;letter-spacing:0;font-weight:600;color:var(--glow);margin-top:18px}
+.hero .lead{font-size:1.45rem;line-height:1.45;max-width:17em;margin:0 0 18px}.hero .mut{margin:0}.back{margin:0 -120px;padding-top:24px}.back a{color:inherit;text-decoration:none}.back a:hover{color:var(--glow)}
+.hero svg{overflow:visible}.hero .q,.hero .g{animation:q 8s infinite}.hero .g{animation-name:g}@keyframes q{0%,38%{opacity:1}48%,90%{opacity:0}100%{opacity:1}}@keyframes g{0%,38%{opacity:0}48%,90%{opacity:1}100%{opacity:0}}
+nav.cards{display:flex;flex-wrap:wrap;gap:14px 48px;margin:0 -120px;padding:20px 0;border-top:1px solid var(--line)}nav .card{background:none;border:0;padding:0}nav .card b{font-weight:600}nav a.card:hover b{color:var(--glow)}
+.part{position:relative;border:0;margin:170px 0 0;padding:64px 0 0;font-size:clamp(2.5rem,7vw,3.6rem);letter-spacing:-.04em;line-height:1.05;text-align:center}.part small{font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:10px}
+.part::before,h2.big::after{content:"";position:absolute;top:0;left:50%;width:min(860px,96vw);height:120px;transform:translateX(-50%);border-top:2px solid var(--glow);border-radius:50%/100% 100% 0 0;background:radial-gradient(50% 70% at 50% 0,var(--glow),transparent);background-size:100% 100%;opacity:.28;-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,transparent);mask:radial-gradient(50% 100% at 50% 0,#000,transparent);pointer-events:none}
+.part+h2,.part+.mut+h2{margin-top:72px}.part+.mut{text-align:center;font-size:1.05rem;margin:14px auto 0;max-width:30em}
+h2.big{position:relative;margin:170px 0 14px;padding:64px 0 0;font-size:clamp(2.2rem,6.4vw,3.3rem);letter-spacing:-.04em;line-height:1.08;text-align:center}h2.big::before{content:attr(data-n);display:block;font-size:1rem;letter-spacing:0;font-weight:600;color:var(--glow);margin-bottom:12px}h2.big+.short{text-align:center;margin-bottom:44px}
+.hero h1.long{font-size:clamp(3.4rem,9vw,5.6rem)}nav.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 28px;margin-top:36px}nav.tools b{display:block;margin-top:4px;font-size:1.1rem}.ask{font-family:var(--sans);font-size:.9rem;line-height:1.7;margin-top:28px}.intro{margin-top:44px}
+.short{border:0;padding:0;margin:0 0 26px;font-size:1.36rem;line-height:1.45;color:var(--hi)}.short b{color:var(--glow);font-weight:inherit}
+.cards{font-size:1rem;line-height:1.55;gap:16px;margin:28px 0}.card{border:0;border-radius:16px;padding:20px}.card small{font-size:.85rem}
+.plain{gap:32px}.plain .card{background:none;padding:0}
+.scene{grid-template-columns:repeat(4,1fr);gap:20px}.scene .card p{font-size:.95rem;color:var(--mut);margin-top:2px}.scene svg{margin-bottom:10px}
+.say{gap:0}.say .card{background:none;border-radius:0;padding:4px 24px;border-left:1px solid var(--line)}.say .card:first-child{border:0;padding-left:0}.say .card>b{display:block;font:italic 1.4rem/1.25 var(--read);color:var(--hi);margin-bottom:10px}.say .card p{color:var(--mut)}
+.quote{position:relative;margin:24px 0 40px;font-size:1.6rem;line-height:1.42;color:var(--hi)}.quote::before{content:"";position:absolute;z-index:-1;inset:-60px -140px;background:radial-gradient(50% 50% at 40% 50%,var(--glow),transparent);opacity:.13}.quote b{color:var(--glow);font-weight:inherit}.quote p{margin:0 0 .75em}
+.try{border:0;border-radius:20px;padding:26px;margin:36px 0;background:linear-gradient(160deg,var(--try1),var(--try2));font-size:1rem}
+#dot,#gr{max-width:560px;margin:auto}
+.eq{background:none;border:0;border-radius:0;padding:6px 0;margin:22px 0;font-size:1.3rem;letter-spacing:-.01em}.sym{font-size:.95rem}
+.ex,.math,pre,.more{border:0;border-radius:14px}.ex{font-size:.95em;padding:16px 20px}.more{background:var(--card);padding:14px 20px}
+table{font-size:.95rem;margin:24px 0}th{color:var(--mut);font-weight:500}td,th{padding:12px 14px 12px 0}
+.bars{font-size:1rem}.bars i{height:14px;border-radius:99px}.bx{rx:12px}
+button{border-radius:99px;padding:8px 18px;background:var(--code)}button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 15%,transparent)}
+#toc{display:none;right:20px;bottom:78px;width:min(360px,calc(100vw - 32px));max-height:70vh;padding:18px 12px;background:var(--pop);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px #0005}#toc.open{display:block}#toc a[aria-current]{color:var(--glow);border-color:var(--glow)}
+#tocb{background:var(--pop);color:var(--fg);border:1px solid var(--line);box-shadow:0 6px 24px #0003}
+#bar{position:fixed;z-index:7;top:0;left:0;width:100%;height:3px;background:var(--glow);transform-origin:0 0;transform:scaleX(0)}@supports(animation-timeline:scroll()){#bar{animation:bar linear;animation-timeline:scroll()}}@keyframes bar{to{transform:scaleX(1)}}
+@media(min-width:1000px){.scene,.say,.try,.cards.three{margin-left:-70px;margin-right:-70px}}
+@media(max-width:999px){.hero,.back,nav.cards{margin-left:0;margin-right:0}.hero{grid-template-columns:1fr 260px}.quote::before{inset:-60px -20px}}
+@media(max-width:640px){body{font-size:18.5px}main{padding:0 20px 100px}.hero{grid-template-columns:1fr;min-height:0;padding-top:8px;gap:8px}.hero .art{order:-1;max-width:230px;margin:0 auto}.hero h1{font-size:min(4.6rem,18vw)}.hero h1.long{font-size:min(3.6rem,15vw)}nav.tools{grid-template-columns:1fr 1fr!important}h2.big{margin-top:110px;padding-top:48px}.hero .lead{font-size:1.25rem}nav.cards{gap:14px 32px;margin-top:20px}h2{font-size:1.5rem;margin-top:68px}.part{margin-top:110px;padding-top:48px}.short{font-size:1.2rem}.quote{font-size:1.32rem}.scene{grid-template-columns:1fr 1fr;gap:28px 20px}.say .card,.say .card:first-child{border:0;border-top:1px solid var(--line);padding:18px 0}.try{padding:18px;margin:28px -8px}.try button{padding:8px 13px}.try label{grid-template-columns:104px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.hero .q{animation:none;opacity:0}.hero .g{animation:none;opacity:1}}
+@media print{#bar,.hero::before,#stars{display:none}}
+.dia{max-width:560px;margin:30px auto}.dia svg{overflow:visible}.dia text{font-size:14px;fill:var(--fg)}.dia text.s{font-size:12.5px;fill:var(--mut)}.dim g[data-s]{transition:opacity .25s}.big2{font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.card .path{padding-left:20px}.bars.w>div{grid-template-columns:150px 1fr 52px}@media(max-width:640px){.bars.w>div{grid-template-columns:118px 1fr 48px}}
+</style>
+<script>
+/* Use the visitor's own black hole colour from the home page */
+(()=>{let id;try{id=localStorage.getItem('singularity')}catch(e){}if(!/^[0-9A-F]{4}$/.test(id||''))return;const n=parseInt(id,16)*7919+13+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;const c=[[255,150,80],[255,122,140],[196,146,255],[112,184,255],[92,222,196],[255,206,104]][Math.floor(((t^t>>>14)>>>0)/4294967296*6)];const s=document.documentElement.style;s.setProperty('--gd',`rgb(${c.map(v=>v+(255-v)*.25|0)})`);s.setProperty('--gl',`rgb(${c.map(v=>v*.5|0)})`)})();
+</script></head><body><div id="bar"></div><button id="tocb" aria-expanded="false" aria-controls="toc">☰ Contents</button><nav id="toc" aria-label="Contents"><b>Contents</b></nav><main><p class="mut back"><a href="../../index.html">← Alfin Johnson</a></p>
+<header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div><h1>Rebuilding StepJEPA<small>My Notes</small></h1><p class="lead">Can I get the paper's result on my own laptop?</p><p class="mut">Last updated: <time datetime="2026-12-18">December 18, 2026</time></p></div><svg class="art" viewBox="0 0 300 300" role="img" aria-label="A chart where accuracy stays flat near the middle for a long time, then suddenly jumps up to the target line."><defs><radialGradient id="hg"><stop offset="0" stop-color="var(--glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="170" fill="url(#hg)" opacity=".45"/><g stroke="var(--net)" opacity=".13"><path d="M30 30V270M30 30H270"/><path d="M70 30V270M30 70H270"/><path d="M110 30V270M30 110H270"/><path d="M150 30V270M30 150H270"/><path d="M190 30V270M30 190H270"/><path d="M230 30V270M30 230H270"/><path d="M270 30V270M30 270H270"/></g><path d="M30 270H270M30 270V30" stroke="var(--fg)" stroke-width="2" opacity=".6" fill="none"/><path d="M30 72H270" stroke="var(--glow)" stroke-width="2" stroke-dasharray="6 6"/><text x="266" y="62" text-anchor="end" style="font:600 15px system-ui;fill:var(--glow)">98.6%</text><path d="M30 168H270" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 6"/><text x="266" y="186" text-anchor="end" style="font:13px system-ui;fill:var(--mut)">50% = guessing</text><path d="M30 170C70 168 110 172 150 168S200 170 214 166C224 120 232 84 246 76S262 72 270 72" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/><circle cx="270" cy="72" r="7" fill="var(--glow)"/><text x="150" y="292" text-anchor="middle" style="font:13px system-ui;fill:var(--mut)">training time →</text></svg></header>
+<nav class="cards" aria-label="Parts"><a class="card" href="#p1"><small>Part 1</small><b>The plan</b></a><a class="card" href="#p2"><small>Part 2</small><b>The setup</b></a><a class="card" href="#p3"><small>Part 3</small><b>What I had to guess</b></a><a class="card" href="#p4"><small>Part 4</small><b>Lab notebook</b></a><a class="card" href="#p5"><small>Part 5</small><b>Results</b></a><a class="card" href="#p6"><small>Part 6</small><b>Use it yourself</b></a></nav>
+<p class="intro">This is my lab notebook for rebuilding <a href="https://arxiv.org/abs/2611.40377">StepJEPA</a> from the paper. I write down every setting, every guess and every problem, so anyone can check my work or try it themselves.</p>
+<p class="say"><b>Status:</b> in progress. The first training run started on December 18, 2026.</p>
+<p class="mut">New to StepJEPA? Read <a href="stepjepa.html">StepJEPA: My Notes</a> first. It explains how the model works.</p>
+
+<div class="part" id="p1"><small>Part 1</small>The plan</div>
+<p class="mut">One small result, checked carefully.</p>
+
+<h2 id="goal">1. The goal</h2>
+<p class="short">Match <b>one number</b> from the paper before changing anything.</p>
+<div class="cards"><div class="card"><small>With the JEPA loss</small><br><b class="big2">98.6%</b><p>A 19M model, trained from zero, solves ProntoQA logic puzzles.</p></div><div class="card"><small>Without the JEPA loss</small><br><b class="big2">about 50%</b><p>The same model only guesses. The puzzles have two answers, True or False.</p></div></div>
+<p>If I get this gap, my rebuild works. Then I can start improving it.</p>
+<p class="mut">From Table 1 and Table 6 of the paper. The 98.6% is the average of 5 training runs.</p>
+
+<h2 id="why-this">2. Why this test?</h2>
+<p class="short">It is the <b>smallest</b> one in the paper, and the gap is the <b>biggest</b>.</p>
+<ul class="path"><li><b>Small:</b> 19 million weights. It fits on my MacBook (Apple M4 Pro, 24 GB).</li><li><b>From zero:</b> no big pretrained model to download.</li><li><b>Public data:</b> anyone can make the same puzzles.</li><li><b>Clear answer:</b> 98.6% against 50% is hard to get by luck.</li></ul>
+
+<h2 id="code">3. Is there official code?</h2>
+<p class="short"><b>Not yet.</b> So I build it from the paper.</p>
+<p>The authors made a <a href="https://github.com/afz225/stepjepa">GitHub page</a>, but on December 18, 2026 it only says: "Code will be released soon pending internal approval."</p>
+<p>Building from the paper is a good test on its own: is the paper clear enough to rebuild?</p>
+<p class="mut">Careful: <a href="https://github.com/whu-qqf/StepJEPA">another project</a> has the same name. It is about a walking robot, not this paper.</p>
+
+<div class="part" id="p2"><small>Part 2</small>The setup</div>
+<p class="mut">The data, the model, and the settings.</p>
+
+<h2 id="data">4. The data</h2>
+<p class="short"><b>10,000 logic puzzles</b>, made the same way as the Coconut paper.</p>
+<p>Each puzzle lists made-up facts, then asks a True or False question. Here is one, made shorter:</p>
+<div class="quote">Every vumpus is a brimpus. Brimpuses are grimpuses. Grimpuses are shumpuses. Shumpuses are numpuses. Numpuses are not wooden. (… 20 more facts …) Max is a vumpus.<br><b>True or false: Max is not wooden.</b></div>
+<p>Every puzzle has <b>6 steps</b> of reasoning. Each step joins two sentences:</p>
+<ol class="path"><li>Max is a vumpus. Each vumpus is a brimpus.</li><li>Max is a brimpus. Brimpuses are grimpuses.</li><li>Max is a grimpus. Grimpuses are shumpuses.</li><li>Max is a shumpus. Shumpuses are numpuses.</li><li>Max is a numpus. Numpuses are not wooden.</li><li>Max is not wooden.</li></ol>
+<p>Answer: <b>True</b>. StepJEPA must do these 6 steps as <b>thoughts</b>, not words. It sees the words only during training.</p>
+<div class="scroll"><table><tr><th>Part</th><th>Puzzles</th></tr><tr><td>Training</td><td>9,000</td></tr><tr><td>Checking (validation)</td><td>200</td></tr><tr><td>Final test</td><td>800</td></tr></table></div>
+<p class="mut">It matches the paper's split exactly. True and False answers are about half each.</p>
+
+<h2 id="model">5. The model</h2>
+<p class="short">One small transformer that does <a href="stepjepa.html#one-model-four-jobs">four jobs</a>.</p>
+<div class="scroll"><table><tr><th>Part</th><th>Size</th></tr><tr><td>Layers</td><td>8</td></tr><tr><td>Width (numbers per word)</td><td>384</td></tr><tr><td>Attention heads</td><td>6</td></tr><tr><td>Weights</td><td>19.3 million</td></tr><tr><td>Numbers per thought</td><td>2 lists of 384 (K = 2)</td></tr></table></div>
+<p class="mut">The shape comes from the SMDM code the paper names: SMDM-AR 19M.</p>
+
+<h2 id="settings">6. Settings from the paper</h2>
+<p class="short">The paper lists most of them. That made this possible.</p>
+<div class="scroll"><table><tr><th>Setting</th><th>Value</th></tr><tr><td>Training length</td><td>60 passes over the data (epochs)</td></tr><tr><td>Batch</td><td>128 puzzles per step</td></tr><tr><td>Learning rate</td><td>0.0005, slowly lowered</td></tr><tr><td>Weight decay</td><td>0.05</td></tr><tr><td>Self-rollouts</td><td>2 (practice with its own guesses)</td></tr><tr><td>Hide prompt words from the answer reader</td><td>50% (training only)</td></tr><tr><td>Stop thinking when</td><td>"done" probability is over 0.5</td></tr></table></div>
+<p class="mut">Full list, with the place in the paper for each one: NOTES.md in the code.</p>
+
+<div class="part" id="p3"><small>Part 3</small>What I had to guess</div>
+<p class="mut">Things the paper does not say clearly.</p>
+
+<h2 id="guesses">7. My guesses</h2>
+<p class="short">A paper can't list everything. Here is what I had to choose myself.</p>
+<div class="scroll"><table><tr><th>What</th><th>My choice</th></tr><tr><td>How words become tokens</td><td>One token per word (123 words)</td></tr><tr><td>Warm-up at the start</td><td>200 steps</td></tr><tr><td>How fast the JEPA loss is turned on</td><td>Over 3,000 steps</td></tr><tr><td>Which pass trains the answer reader</td><td>Only the last self-rollout</td></tr><tr><td>Longest allowed chain of thoughts</td><td>16</td></tr><tr><td>Small layer details</td><td>Written down in NOTES.md</td></tr></table></div>
+
+<h2 id="why-guesses">8. Why guesses matter</h2>
+<p class="short">This result is <b>fragile</b>. Small changes can break it.</p>
+<p>The paper itself shows it. Change one setting, and the model stops learning:</p>
+<div class="scroll"><table><tr><th>Change</th><th>Runs that learned</th></tr><tr><td>As in the paper</td><td>5 of 5</td></tr><tr><td>Weight decay 0.02 instead of 0.05</td><td>0 of 3</td></tr><tr><td>Don't hide any prompt words</td><td>1 of 3</td></tr></table></div>
+<p>So if my rebuild fails, it may be <b>my guess</b>, not StepJEPA. That's why I write every guess down.</p>
+
+<div class="part" id="p4"><small>Part 4</small>Lab notebook</div>
+<p class="mut">What happened, in order.</p>
+
+<h2 id="log">9. December 18, 2026</h2>
+<p class="short">From the paper to the first training run in one day.</p>
+<ol class="path"><li><b>No official code.</b> I decided to build from the paper.</li><li><b>Made the data.</b> 10,000 puzzles took 6 minutes. The split matches the paper.</li><li><b>Wrote the model</b> and the training code, about 400 lines.</li><li><b>First test: out of memory.</b> One step of 128 puzzles needed 30 GB. Fix: split each step into 4 pieces of 32, and add up what they learn. The paper did the same for some of its runs.</li><li><b>Speed:</b> 4.4 seconds per step. One full run is 4,260 steps, about <b>5.5 hours</b>.</li><li><b>Run 1 started</b> at 11:51.</li><li><b>Epochs 1&ndash;17: guessing.</b> Validation accuracy flipped between 55.5% and 44.5%. The check set has 111 &ldquo;False&rdquo; and 89 &ldquo;True&rdquo;, so the model was giving the <b>same answer to every puzzle</b>. The training answer loss was already near zero: it had memorized the training puzzles but not found the rule.</li><li><b>Epoch 18: the jump.</b> Accuracy went from 45.5% to <b>96.5%</b> in one epoch. The JEPA loss was only at 43% strength then (it ramps up until step 3,000).</li><li><b>Epochs 29&ndash;31: a wobble.</b> The JEPA loss doubled for a while and accuracy dipped to 96.5%. It fixed itself by epoch 32.</li><li><b>Epoch 38: a second, quieter jump.</b> The decoder could now turn the model&rsquo;s <i>predicted</i> thoughts back into the exact next sentence. That loss fell about 200&times; in a few epochs.</li><li><b>Finished at 17:50.</b> 100% on the check set from epoch 32 to the end. <b>98.1% on the test set</b> (785 of 800).</li></ol>
+
+<div class="part" id="p5"><small>Part 5</small>Results</div>
+<p class="mut">Filled in as the runs finish.</p>
+
+<h2 id="results">10. Runs so far</h2>
+<p class="short">The paper first, then my runs.</p>
+<div class="scroll"><table><tr><th>Run</th><th>JEPA loss?</th><th>Test accuracy</th></tr><tr><td>Paper (5 runs)</td><td>Yes</td><td><b>98.6%</b></td></tr><tr><td>Paper</td><td>No</td><td>about 50%</td></tr><tr><td>My run 1 (seed 0)</td><td>Yes</td><td><b>98.1%</b></td></tr><tr><td>My run 2</td><td>No</td><td><i>next</i></td></tr></table></div>
+<p><b>Run 1 matches the paper.</b> 98.1% is inside the paper&rsquo;s range of 98.6% &plusmn; 2.5. It is one run, so it shows the result <i>can</i> be repeated, not how often.</p><div class="scroll"><table><tr><th>Epoch</th><th>Check-set accuracy</th><th>What it means</th></tr><tr><td>1&ndash;17</td><td>44.5&ndash;56%</td><td>Same answer for every puzzle</td></tr><tr><td>18</td><td><b>96.5%</b></td><td>The jump (grokking)</td></tr><tr><td>21</td><td>100%</td><td>First perfect score</td></tr><tr><td>29&ndash;31</td><td>96.5&ndash;98.5%</td><td>Short wobble</td></tr><tr><td>32&ndash;60</td><td>98.5&ndash;100%</td><td>Stable</td></tr></table></div><p>The sudden jump is called <b>grokking</b>: the model stops memorizing and finds the real rule. Run 2 is the real test of the paper&rsquo;s claim. It has no JEPA loss, so it should stay near 50%.</p>
+
+<div class="part" id="p6"><small>Part 6</small>Use it yourself</div>
+<p class="mut">Everything you need to check my work.</p>
+
+<h2 id="reuse">11. How to repeat it</h2>
+<p class="short">The code, the data recipe, and the exact settings.</p>
+<ul class="path"><li><b>Code:</b> <a href="https://github.com/Alfinjohnson/stepjepa">github.com/Alfinjohnson/stepjepa</a>. The model, training, the report script, and the puzzle data.</li><li><b>Data:</b> made with the <a href="https://github.com/asaparov/prontoqa">ProntoQA generator</a> and <a href="https://github.com/facebookresearch/coconut">Coconut's recipe</a>.</li><li><b>Every setting and guess:</b> in <a href="https://github.com/Alfinjohnson/stepjepa/blob/main/NOTES.md">NOTES.md</a>.</li><li><b>Every run:</b> saves its settings, code version, data checksums, and all scores.</li></ul>
+<p>Found a mistake, or tried it yourself? Please tell me. That is the point of sharing.</p>
+<h2 id="next">Read next</h2>
+<div class="cards"><a class="card" href="stepjepa.html" style="text-decoration:none;color:var(--fg)"><small>Blog</small><br><b>StepJEPA: My Notes</b><p>How the model works, from the start.</p></a><a class="card" href="how-jepa-works.html" style="text-decoration:none;color:var(--fg)"><small>Blog</small><br><b>JEPA: My Notes</b><p>How a model learns by guessing what is hidden.</p></a></div>
+<h2 id="credits">Sources and credits</h2>
+<p>Have a question, or found a mistake? Email me at <a href="mailto:40-rattle-anatomy@icloud.com">40-rattle-anatomy@icloud.com</a>.</p>
+<ul class="path"><li><a href="https://arxiv.org/abs/2611.40377">StepJEPA</a>: Elshabrawy, Utiyama and Aji, 2026. Version 3. All target numbers and settings.</li><li><a href="https://arxiv.org/abs/2210.01240">ProntoQA</a>: Saparov and He, 2022. The puzzles.</li><li><a href="https://github.com/facebookresearch/coconut">Coconut</a>: Hao et al., 2024. The data recipe and split.</li><li><a href="https://github.com/ML-GSAI/SMDM">SMDM</a>: Nie et al., 2024. The 19M model shape.</li><li><a href="https://arxiv.org/abs/2511.08544">LeJEPA</a>: Balestriero and LeCun, 2025. SIGReg.</li></ul>
+</main><script>
+const $=i=>document.getElementById(i);
+(()=>{const n=$('toc'),b=$('tocb'),H=[...document.querySelectorAll('main .part[id],main h2[id]')],L=H.map(h=>{const a=document.createElement('a'),p=h.className=='part';a.href='#'+h.id;a.className=p?'l1':h.tagName=='H2'?'l2':'l3';a.textContent=p?h.firstChild.textContent+': '+h.lastChild.textContent:h.textContent;n.append(a);return a});
+const open=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Close':'☰ Contents';if(o)show()};let cur=-1;
+const show=()=>{const a=L[cur];if(a&&n.clientHeight){const t=a.offsetTop;if(t<n.scrollTop+40||t>n.scrollTop+n.clientHeight-80)n.scrollTop=t-n.clientHeight/3}};
+const spy=()=>{let i=-1;H.forEach((h,k)=>{if(h.getBoundingClientRect().top<120)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=H.length-1;if(i==cur)return;if(L[cur])L[cur].removeAttribute('aria-current');cur=i;if(L[i])L[i].setAttribute('aria-current','true');show()};
+b.onclick=()=>open(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))open(false)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&n.classList.contains('open')){open(false);b.focus()}});document.addEventListener('click',e=>{if(!n.contains(e.target)&&e.target!=b)open(false)});
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy()})();
+
+(()=>{const f=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=="DETAILS"){e.open=true;e.scrollIntoView()}};addEventListener("hashchange",f);document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#q-"]');if(a&&a.hash==location.hash)f()});f()})();
+(()=>{const c=$('stars'),d=Math.min(devicePixelRatio||1,2),draw=()=>{const w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d,d);x.fillStyle='#fff';let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<w*h/6000;i++){const a=r()*w,b=r()*h;x.globalAlpha=(.15+r()*.55)*Math.max(0,1-b/h);x.beginPath();x.arc(a,b,.4+r()*.9,0,7);x.fill()}};draw();addEventListener('resize',draw)})();
+</script></body></html>
